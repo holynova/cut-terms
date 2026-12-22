@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcf46;--line:#303035;--gray:#a4a5ac;--mono:ui-monospace,Menlo,monospace}
+body{margin:0;background:#101012;color:#f6f5f1;font:15px system-ui,"PingFang SC",sans-serif}
+button,input{border:0;font:inherit;color:inherit;background:none;cursor:pointer}
+button{min-width:32px;min-height:32px;border-radius:6px}
+button:hover,nav a:hover{background:#303035}
+aside{width:262px;background:#18181b;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;padding:25px 16px 0;display:flex;flex-direction:column}
+header,label,nav a,.top,.top div,.title,.transport,.transport div,.ruler,#track,h2{display:flex;align-items:center}
+header{font-size:22px;font-weight:800;gap:10px;padding:0 8px}
+strong{font:700 13px var(--mono);color:var(--gold);letter-spacing:1px}
+label{border:1px solid #39393e;background:#121214;border-radius:7px;color:var(--gray);padding:10px 12px;gap:8px;margin:24px 2px 4px}
+label:focus-within{border-color:var(--gold)}
+#search{width:100%;font-size:14px;outline:none;cursor:text;color:white}
+nav{overflow:auto;scrollbar-width:thin;padding-bottom:24px}
+nav h3{color:var(--gray);font-size:12px;letter-spacing:2px;margin:24px 12px 9px;font-weight:500}
+nav a{padding:12px;gap:12px;border-radius:6px;color:#e4e4e7;text-decoration:none}
+nav a span{font:12px var(--mono);color:var(--gray)}
+nav a[aria-current]{background:#383123;color:var(--gold);font-weight:600}
+nav a[aria-current] span{color:inherit}
+nav a[aria-current]::after{content:'▶';margin-left:auto;font-size:10px}
+main{margin-left:262px;padding:22px max(4vw,(100vw - 1270px)/2) 40px}
+.top,.transport,.ruler,h2{justify-content:space-between}
+.top,.transport{font-size:13px;color:var(--gray)}
+.top div,.transport div{gap:10px;font:13px var(--mono)}
+.top button{font:24px/1 Arial;border:1px solid var(--line)}
+b{font-weight:500;color:#ddd}
+.title{gap:16px;margin:14px 0 6px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:clamp(30px,3vw,42px);margin:0;letter-spacing:-1px}
+#en{color:var(--gold);font:18px var(--mono)}
+p{margin:0;line-height:1.75;color:#cbccd0}
+section{background:#1b1b1f;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:19px 0 26px}
+canvas{display:block;width:100%;cursor:pointer}
+.transport{padding:9px 20px;font-family:var(--mono);border-bottom:1px solid var(--line)}
+.transport>*:first-child,.transport>*:last-child{flex:1}
+.transport>span{text-align:right}
+time{color:var(--gold)}
+.transport button{font-size:16px;color:white}
+#play{color:var(--gold);font-size:19px}
+.timeline{position:relative;margin:12px 20px 18px}
+.ruler{font:11px var(--mono);color:#b7b7bd;padding-bottom:10px;background:repeating-linear-gradient(90deg,#64646a 0 1px,transparent 1px 5%) bottom/100% 5px no-repeat}
+#track{gap:2px;margin-top:4px}
+#track span{border-radius:3px;background:#895436;color:#ffe3c8;padding:8px 6px;font:12px var(--mono);flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+#track span:nth-child(even){background:#345977;color:#dbedff}
+#needle{position:absolute;top:0;bottom:-6px;border-left:2px solid var(--gold)}
+#needle::before{content:"";position:absolute;left:-6px;width:10px;height:12px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)}
+#seek{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+.timeline:focus-within{outline:1px solid #67676d;outline-offset:5px}
+footer{display:grid;grid-template-columns:2fr 3fr;gap:40px;font-size:14px}
+article+article{border-left:1px solid var(--line);padding-left:32px}
+h2{font-size:16px;margin:0 0 7px;min-height:32px}
+#copy{color:var(--gold);font-size:13px;font-weight:500;border:1px solid #655331;padding:0 12px}
+@media(max-width:820px){
+aside{position:static;width:auto;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px;border:0}
+header{padding:0;font-size:19px;gap:6px}strong{display:none}
+label{margin:0}
+nav{display:flex;grid-column:1/-1;white-space:nowrap;padding:0;gap:4px;scrollbar-width:none}
+nav h3,nav a[aria-current]::after{display:none}
+nav a{padding:9px;font-size:14px;gap:6px}
+main{margin:0;padding:12px 16px 36px}
+.title{gap:8px}#en{font-size:15px}
+footer{display:block}article+article{border:0;padding:20px 0 0}
+.transport{font-size:11px;padding:8px}.transport div{gap:0}
+.timeline{margin:12px 12px 16px}
+}
