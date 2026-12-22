@@ -38,7 +38,7 @@ function list(){
   if(term===active)link.setAttribute('aria-current','page')
   nav.append(link)
  }
- if(!nav.childElementCount)nav.textContent=tr('未找到相关术语','No matching terms')
+ if(!nav.childElementCount)nav.textContent=tr('暂无相关术语，试试「特写」','No matches found. Try “close-up”.')
  if(!query)revealCurrent()
 }
 function promptText(){
@@ -67,7 +67,7 @@ function describe(){
   $('track').appendChild(document.createElement('span')).textContent=block
  }
  $('voice').hidden=!['a-roll','b-roll'].includes(active.id)
- $('voice').textContent=tr('访谈声连续 · 音轨示意','Continuous interview · audio diagram')
+ $('voice').textContent=tr('访谈音轨连续 · 无声演示','Interview continues · silent demo')
  canvas.setAttribute('aria-label',name+' · '+tr('演示','Demo'))
  promptText()
  list()
@@ -77,7 +77,7 @@ function language(){
  promptIndex=Number(english)
  document.documentElement.lang=tr('zh-CN','en')
  $('book').textContent=tr('视频术语图鉴　 /　 ','Video glossary  /  ')
- $('search').placeholder=tr('搜索中英文术语','Search both languages')
+ $('search').placeholder=tr('输入中英文搜术语','Search EN / Chinese')
  const filter=$('filter'), selected=filter.value
  filter.replaceChildren(new Option(tr('全部分类','All categories')+' · '+terms.length,''))
  for(const [key,label] of categories)filter.add(new Option(tr(...label),key))
@@ -165,13 +165,13 @@ $('copy').onclick=async()=>{
   selection.removeAllRanges()
   selection.addRange(range)
   if(!document.execCommand('copy')){
-   $('copy').textContent=tr('请手动复制','Select and copy')
+   $('copy').textContent=tr('请选中复制','Copy manually')
    return
   }
   selection.removeAllRanges()
  }
  if(text!==$('prompt').textContent)return
- $('copy').textContent=tr('已复制','Copied')
+ $('copy').textContent=tr('复制成功','Copied!')
  clearTimeout(copyTimer)
  copyTimer=setTimeout(promptText,1700)
 }

@@ -143,66 +143,66 @@
    }
  }
  lesson('extreme-wide',['远景','Extreme Wide Shot'],sizes,
- ['环境占据大部分画面，人物只留下小小的轮廓。','The setting dominates the frame. The person reads as a small silhouette.'],
- ['旅行片先交代傍晚的城市，再让观众发现天台上等人的女孩。','Open a travel film on the evening skyline. Let viewers discover the girl waiting on the roof.'],
- ['固定机位拍落日与城市。女孩全身高度约占画面五分之一，站在左侧三分线，让飞鸟穿过天空。','Lock off on a city at sunset. Place the girl on the left third at one fifth of frame height and let birds fly past.'],
+ ["把大片环境装进画框，人物小到只剩一道轮廓。看画面时先注意城市占了多少空间，再去找那个小小的身影。","The environment takes over almost the entire frame, shrinking the person into a tiny silhouette. Notice how much room the city claims before your eyes even find that small figure."],
+ ["拍旅行开场或游戏过场时，先亮出黄昏下的整座城市，观众扫视天际线后，才会慢慢发现天台边等人的女孩。","In a travel vlog opener or a game cutscene, showing the whole dusk skyline first lets viewers take in the setting before spotting the girl waiting on the roof."],
+ ["架好固定机位拍摄黄昏城市与落日，让女孩站在画面左侧三分线上，全身高度控制在画面五分之一左右，天空里安排飞鸟横穿而过。","Keep the camera locked off on the sunset city skyline. Position the girl along the left third so her full height takes up roughly one fifth of the frame, with birds gliding across the sky."],
  ['城市天台','Rooftop'],t=>{
    sky(t)
    person(t,480,381,.27,true,{look:1})
    for(let i=0;i<6;i++)bird(120+i*83+t*180,160+Math.sin(i*4)*50-t*18,t+i,.65)
  })
  lesson('full-shot',['全景','Full Shot'],sizes,
- ['人物从头到脚完整入画，手势、站姿和周围空间都看得见。','Frame the person from head to toe so gestures, posture and surroundings remain visible.'],
- ['朋友在天台打招呼，鞋底和头顶都留在画内。','A friend greets someone on a roof. Both shoes and the top of the head stay in frame.'],
- ['拍女孩侧身说话的全身镜头。头顶和脚下各留少量空间，手抬起时保持完整。','Show the speaker in full profile with room above the head and below the shoes. Keep the hand in frame as she gestures.'],
+ ["把人从头顶到鞋底完整装进画框，站姿、动作和周围空间都能同时看清。留意上下边缘，头顶和脚底都没有被切掉。","The whole body fits inside the frame from head to toe, showing posture, movement, and nearby space together. Check the top and bottom edges to see how both the head and shoes stay uncut."],
+ ["拍朋友在天台挥手打招呼，或者展示游戏角色待机站姿时，用全景能同时交代穿搭、体态和脚下所处的位置。","When filming a friend waving hello on a roof or previewing a game character's idle stance, a full shot displays their outfit, posture, and footing all at once."],
+ ["用全身景别拍摄女孩侧身说话，头顶上方与脚底下方各留出少量余量，当她抬手比画时确保整只手都留在画框内。","Frame the girl speaking in full-body profile, leaving a thin margin above her head and beneath her shoes so her raised gesturing hand stays completely inside the shot."],
  ['全身','Head to toe'],t=>single(t,1.14,true,{talk:true}))
  lesson('medium-shot',['中景','Medium Shot'],sizes,
- ['人物约从腰部以上入画，能同时看清表情和上身动作。','A waist-up frame shows both expression and upper-body movement.'],
- ['拍朋友讲旅行趣事，保留她比画路线的手。','Film a friend telling a travel story. Leave room for her hands as she traces the route.'],
- ['从腰部取景，让说话者位于左侧，面向右方。保留讲述时的手势与停顿。','Frame the speaker from the waist up on the left, facing right. Hold on the gestures and pauses.'],
+ ["画面大致切在人物腰部附近，脸上的神态和上半身动作都能兼顾。多留意她说话时挥手的区域，距离看着很自然。","The shot crops right around the waist so facial expressions and upper-body gestures read equally well. Watch the space around her hands as she talks, which keeps the framing comfortable and natural."],
+ ["拍朋友聊旅途见闻，或者做游戏里的站桩对话时，留出腰部以上的空间，就能把她比画路线的小动作一起收进去。","While filming a friend share travel stories or staging a standing NPC chat in a game, framing from the waist up leaves enough room to capture her hands tracing out the route."],
+ ["从腰部以上取景，把说话的人放在画面左侧并朝向右侧，完整记录她讲述过程中的手势动作和自然停顿。","Shoot from the waist up with the speaker positioned on the left side facing right, capturing her hand gestures and natural pauses as she speaks."],
  ['腰部以上','Waist up'],t=>single(t,2.18,true,{talk:true}))
  lesson('medium-close',['近景','Medium Close-Up'],sizes,
- ['画面收至胸口以上，肩颈和面部表情成为重点。','A chest-up frame emphasizes the face while retaining the shoulders.'],
- ['采访中受访者听到问题，稍稍抬头再回答。','An interview guest lifts her chin before answering.'],
- ['拍胸口以上的采访近景，给视线前方留白。先听一秒，再让人物开口。','Compose a chest-up interview shot with space in front of the eyes. Let the guest listen for one second before speaking.'],
+ ["镜头进一步收紧到胸口上方，观众的视线会自然落在肩颈和脸部神情上。注意脸前留出的空隙，能让人物看起来更舒展。","Tightening the frame above the chest draws attention straight to the shoulders, neck, and facial cues. Notice the breathing room left in front of her face so the shot never feels cramped."],
+ ["录人物访谈或剧情对话时，受访者刚听完提问，微微抬起下巴准备作答，这种细微的起势在近景里一眼就能捕捉到。","In an interview or story dialogue, when someone takes in a question and tilts her chin slightly before replying, a medium close-up picks up that subtle beat right away."],
+ ["构图定在胸口以上的采访近景，在人物视线前方留出适当空白，让她先静听一秒钟，随后再开口说话。","Frame a chest-up interview shot with extra space in front of the speaker's gaze. Have her listen quietly for one second before she begins speaking."],
  ['倾听|回答|回答|回答','Listen|Reply|Reply|Reply'],t=>single(t,3.14,true,{talk:t>=1,look:.25*Math.sin(t*2)}))
  lesson('close-up',['特写','Close-Up'],sizes,
- ['让面部占据画面主体，细小的表情变化也能传递情绪。','The face fills the frame so a small change in expression can carry the scene.'],
- ['朋友听见好消息，眉毛抬起，嘴角慢慢上扬。','A friend hears good news. Her eyebrows lift and her mouth curls into a smile.'],
- ['拍面部特写，保持眼睛和嘴角清晰。前两秒平静，后两秒逐渐微笑。','Fill the frame with the face. Keep eyes and mouth visible. Hold neutral for two seconds, then let a smile develop.'],
+ ["让整张脸几乎填满画框，哪怕是极轻的表情波动都能直接传递心境。盯着眉眼和嘴角看，情绪转折全写在那里。","Filling almost the entire frame with the face lets even the smallest shift in expression carry emotional weight. Keep your eyes on the brows and mouth corners where the change in mood plays out."],
+ ["拍朋友得知喜讯，或是游戏角色过关后的瞬间，不需要任何台词，光看眉毛轻轻扬起、嘴角慢慢弯起，观众就懂了。","When a friend hears great news or a game character clears a tough moment, you need no dialogue at all as lifted brows and a slow smile tell viewers everything."],
+ ["拍摄人物面部特写，确保双眼和嘴角都清晰入画，前两秒维持平静神情，后两秒让笑容逐渐展开。","Shoot a tight facial close-up with both eyes and the mouth clearly in focus. Keep her expression neutral for the first two seconds, then let a smile form over the next two seconds."],
  ['平静|微笑','Neutral|Smile'],t=>single(t,4.65,true,{smile:Math.min(1,Math.max(0,t-2)*2)}))
  lesson('extreme-close',['大特写','Extreme Close-Up'],sizes,
- ['只取眼睛等局部，让一个细节承担叙事。','Isolate a detail such as an eye so it becomes the focus of the story.'],
- ['角色等消息时，眨眼和眼神移动暴露了她的不安。','A nervous glance and a blink betray the tension of waiting for news.'],
- ['把画面收紧到一只眼睛和眉毛。固定构图，让眼珠偏向右侧，保留自然眨眼。','Isolate one eye and brow in a fixed composition. Let the gaze shift right and retain natural blinks.'],
+ ["把画框缩到单只眼睛之类的局部，用一处极小的细节直接推进剧情。盯着瞳孔的转动和眨眼频率，张力马上就出来了。","Cropping down to a single feature like an eye puts the whole story beat onto one tiny detail. Watch the quick shift of the pupil and the timing of a blink to feel the tension right away."],
+ ["在短片或叙事游戏里，角色等消息时一言不发，只给眼睛一个大特写，眼珠一偏加上轻轻眨眼，心里的不安就露出来了。","In a short film or narrative game where a character waits silently for news, isolating just one eye lets a sideways glance and a subtle blink give away her unease."],
+ ["将镜头推近到只容纳一只眼睛和眉毛，保持机位与构图固定，让眼珠自然转向右侧并保留正常眨眼。","Tighten the shot down to a single eye and eyebrow with a locked composition, letting the pupil glance toward the right while keeping natural blinks."],
  ['眼部细节','Eye detail'],t=>{
    sky(t)
    person(t,60,370,24,true,{look:.18*Math.sin(t*2)})
  })
  lesson('two-shot',['双人镜头','Two-Shot'],conversation,
- ['让两个人同时入画。观众可以自行观察谁在说话，谁在倾听。','Keep both people in view so viewers can watch the speaker and listener together.'],
- ['天台重逢，蓝衣女孩先开口，红衣朋友随后回应。','Two friends reunite on a roof. Blue speaks first and red replies.'],
- ['用一个固定双人镜头拍两人轮流说话。蓝衣在左，红衣在右，中间留出交流空间。','Hold a single two-shot through both lines. Place blue on the left and red on the right with space between them.'],
+ ["把两个人同时留在同一画框里，不用来回切镜就能呈现互动。看画面时可以自由扫视两边，同时留意说话者和听众的状态。","Framing both characters together shows their interaction without cutting back and forth. Your eyes are free to move across the screen and read both the speaker and the listener at the same time."],
+ ["拍天台重逢或双人对手戏时，蓝衣女孩先开口，红衣朋友马上接话，同框画面让两人之间的距离感和互动节奏都很清楚。","During a rooftop reunion or any two-character exchange, keeping both friends in one frame as the girl in blue speaks and her friend in red replies makes their spacing and timing immediately clear."],
+ ["用单个固定双人镜头拍完两人轮流对话，蓝衣人物安排在画面左侧，红衣人物安排在右侧，两人之间留出交流呼吸的空间。","Stay on one locked two-shot as both characters take turns talking, placing the person in blue on the left and the person in red on the right with room between them."],
  ['蓝衣说|红衣答','Blue|Red'],t=>pair(t))
  lesson('axis',['180 度规则','180-Degree Rule'],conversation,
- ['把两人连线想象成轴线。机位留在同一侧，换景别后左右关系依然清楚。','Imagine a line between the actors. Keep the cameras on one side to preserve left and right when cutting closer.'],
- ['从两人全身切近，蓝衣始终在左看右，红衣始终在右看左。','Cut closer while blue keeps looking right from the left and red looks left from the right.'],
- ['前两秒拍双人全景，后两秒从轴线同一侧切到双人近景。核对两人的左右位置。','Start on a two-person full shot. At two seconds cut to a tighter two-shot from the same side of the line. Preserve screen positions.'],
+ ["在两个角色之间划一条看不见的连线，所有机位都守在这条线的同一侧。切换景别时核对站位，两人的左右方向始终一致。","Draw an invisible line between two characters and keep every camera on the same side of it. When the shot cuts closer, check their spots on screen to see how their left-right order stays steady."],
+ ["剪辑对话戏或编排游戏过场时，从双人全身切进近景，蓝衣女孩还在左边往右看，红衣朋友也保持在右边回望，空间关系一眼就稳。","When editing a conversation or setting up game cutscene cameras, cutting from a full shot to a closer view keeps the girl in blue looking right from the left while her friend in red faces back from the right, so the space stays anchored."],
+ ["前两秒拍摄双人全景，两秒节点从轴线同一侧切入双人近景，确保切换前后两人的左右银幕位置完全不变。","Hold a two-person full shot for the first two seconds, then cut at the two-second mark to a tighter two-shot from the same side of the axis while preserving both characters' left-and-right screen positions."],
  ['全景|同侧','Full|Same side'],t=>pair(t,false,t<2?1.12:3.1))
  lesson('cross-axis',['越轴','Crossing the Line'],conversation,
- ['机位切到人物连线另一侧，左右位置和面朝方向会反转。突然越轴容易让观众误判位置。','Cutting across the line reverses screen positions and facing directions. An abrupt switch can confuse viewers.'],
- ['留意第二秒，蓝衣女孩突然从左边换到右边，两人并没有走动。','At two seconds blue appears on the right even though neither actor has moved.'],
- ['先拍蓝衣在左的双人镜头。第二秒直接切至轴线另一侧，保持相同景别，让蓝衣出现在右侧。','Begin with blue on the left. At two seconds cut directly across the axis at the same shot size so blue appears on the right.'],
+ ["机位一旦跨过两人连线跳到对面，画面里的左右站位和朝向就会立刻对调。盯着切镜那一瞬，你会觉得空间突然翻转了。","Moving the camera across the invisible line between two characters instantly flips their screen positions and facing directions. Watch the exact cut to feel how jarring that sudden spatial reversal can be."],
+ ["新手拍双人聊天常踩这个坑，演到第二秒时，两位角色一步没动，蓝衣女孩却凭空从左侧跳到了右侧，观众很容易一下看懵。","It is a classic beginner slip when filming a chat. At the two-second mark, neither character takes a step, yet the girl in blue jumps from left to right and momentarily throws viewers off."],
+ ["开场拍摄蓝衣在左、红衣在右的双人镜头，到第二秒时维持相同景别直接切到轴线对面，让蓝衣落到画面右侧。","Start with a two-shot placing blue on the left and red on the right. At two seconds, keep the exact same shot size and cut straight to the opposite side of the axis so blue lands on the right."],
  ['蓝左红右|红左蓝右','Blue left|Red left'],t=>pair(t,t>=2))
  lesson('reverse-shot',['正反打','Shot / Reverse Shot'],conversation,
- ['交替拍摄对话双方，通常让两人的视线朝向相反。','Alternate between the two sides of a conversation, usually with opposing screen eyelines.'],
- ['女孩望向右侧发问，切到朋友望向左侧作答。','The girl looks right to ask a question. Cut to her friend looking left to answer.'],
- ['用两个同景别的胸部以上镜头拍问答。两秒处切换说话人，保持视线高度一致、方向相反。','Use two matching chest-up angles. Cut to the respondent at two seconds, keeping the eyes level and the looks opposed.'],
+ ["在对话双方之间来回切换单人镜头，并让两人的目光一左一右对上。留意切镜时眼睛所在的高度，平齐才像在面对面聊天。","Cutting back and forth between two solo angles lets opposite eyelines connect across the edit. Watch where each person's eyes sit vertically, since matching eye height sells the feeling of a face-to-face talk."],
+ ["电影里的问答戏和 RPG 里的剧情对话最常用这招，先看女孩朝右侧抛出问题，下一镜切给朋友朝左侧接话，节奏干净利落。","A staple of film interviews and RPG dialogue scenes, this cut shows the girl looking right to ask her question before flipping to her friend looking left to answer, keeping the back-and-forth crisp."],
+ ["用两个景别一致的胸部以上镜头拍摄问答对话，在两秒处切给回应的一方，确保两人视线处于同一水平高度且朝向相反。","Film the Q&A with two matching chest-up shots, cutting to the answering character at the two-second mark while keeping both eyelines level and pointed in opposite directions."],
  ['正打|反打','Shot|Reverse'],t=>single(t,3.1,t<2,{talk:true}))
  lesson('over-shoulder',['过肩镜头','Over-the-Shoulder Shot'],conversation,
- ['越过前景人物的肩膀拍对方，保留两人的空间联系。','Frame one person past the other person’s shoulder to show their spatial relationship.'],
- ['观众像站在蓝衣女孩身后，听朋友回答。','Viewers watch the reply from just behind the girl in blue.'],
- ['从蓝衣女孩身后拍红衣朋友。左侧用肩膀和后脑作前景，右侧保留说话人的完整面部。','Shoot past the blue jacket toward the friend in red. Keep the back of the head and shoulder on the left and the speaker’s face clear on the right.'],
+ ["把镜头架在一位角色的肩后去拍对面的人，前景里的肩膀能稳住两人的空间联系。留意左侧入画的肩背，画面立刻有了前后层次。","Shooting past one character's shoulder toward the other anchors both people in the same physical space. Notice how the shoulder tucked along the left edge adds instant depth between foreground and subject."],
+ ["拍双人交谈或设计第三人称游戏对话视角时，镜头贴在蓝衣女孩身后，观众就像站在她肩旁看着红衣朋友回答，代入感很强。","In a film exchange or a third-person game dialogue, placing the camera just behind the girl in blue lets viewers look past her shoulder as her friend in red responds, pulling them right into the scene."],
+ ["将机位设在蓝衣女孩身后拍摄红衣朋友，左侧保留蓝衣的后脑与肩膀作为前景，右侧完整清晰地露出说话人的正脸。","Position the camera behind the girl in blue to film her friend in red, framing the back of the blue-clad girl's head and shoulder in the left foreground while keeping the speaker's full face clear on the right."],
  ['过肩对话','Reply'],t=>{
    single(t,3,false,{talk:true})
    c.save()
@@ -214,17 +214,17 @@
    c.restore()
  })
  lesson('eyeline',['视线匹配','Eyeline Match'],conversation,
- ['先拍人物朝画外看，再切到视线所指的对象，观众会把两个镜头联系起来。','Show a character looking offscreen and cut to the object of that look. Viewers connect the two shots.'],
- ['女孩抬头看向右上方，下一镜出现掠过落日的鸟。','The girl looks up and right. The next shot reveals birds passing the setting sun.'],
- ['先用近景拍女孩向右上方抬头。两秒处切到仰望天空的镜头，让鸟群飞过夕阳。','Start chest-up as she looks up and right. At two seconds cut to the sky and reveal birds crossing the sunset.'],
+ ["先拍人物望向画外，再切出她注视的对象，观众自然会把两镜连在一起。看她抬头偏往哪一侧，下一镜给出的正是那个方向。","Show a character looking offscreen and then cut to whatever sits in that direction, and viewers automatically link the two shots. Track the upward tilt of her gaze to see how the next angle answers it."],
+ ["拍日常短片或游戏里引导玩家发现目标时，女孩先抬头望向右上方，下个镜头马上出现飞过夕阳的鸟群，谁都明白她在看什么。","Great for travel clips or guiding a player's eyes toward a landmark, this cut shows the girl glancing up and right before revealing birds crossing the sunset, making it obvious what caught her attention."],
+ ["开场用近景拍女孩抬头望向右上方，在两秒处切至仰拍天空的镜头，让一群飞鸟从夕阳前掠过。","Open on a chest-up shot of the girl lifting her gaze up and right, then cut at two seconds to an upward view of the sky as a flock of birds passes across the setting sun."],
  ['抬头|所见','Look|View'],t=>{
    if(t<2)return single(t,3.4,true,{look:Math.min(1,t)})
    sky(t,645)
    for(let i=0;i<5;i++)bird(230+i*172+(t-2)*290,400-i*28-(t-2)*112,t+i,2.3)
  })
  lesson('reaction',['反应镜头','Reaction Shot'],conversation,
- ['切到听者，让观众看到刚才的话造成了什么影响。','Cut to the listener to show the effect of what was said.'],
- ['朋友宣布好消息，女孩没有回答，只是抬眉一笑。','A friend shares good news. The girl raises her eyebrows and smiles without replying.'],
- ['先拍红衣朋友说话两秒，再切到蓝衣女孩的面部特写。保留她短暂的沉默和随后的微笑。','Show the friend in red speaking for two seconds. Cut to a close-up of the listener in blue. Hold through a quiet beat and her smile.'],
+ ["把画面从说话者切给听的那个人，靠对方的神态来呈现刚才那句话的分量。留意切镜后那拍安静的停顿，情绪变化全在脸上。","Cutting from the speaker to the listener reveals how the message actually lands. Watch the brief quiet beat right after the cut, where her face says far more than an immediate reply would."],
+ ["剪辑剧情反转或双人聊天视频时，朋友刚说完好消息，女孩半句没回，只是扬起眉毛露出一笑，开心劲儿比台词更有说服力。","When editing a story beat or a casual chat video, cutting to the girl as her friend shares good news lets her silent eyebrow lift and smile land the joy harder than a spoken reply."],
+ ["先拍摄红衣朋友说话两秒钟，随后切入蓝衣女孩的面部特写，完整保留她短暂的沉默停顿以及接着展开的微笑。","Film the friend in red talking for two seconds, then cut to a facial close-up of the girl in blue, holding through her brief silent beat and the smile that follows."],
  ['说话人|听者','Speaker|Listener'],t=>t<2?single(t,2.9,false,{talk:true}):single(t,4.5,true,{smile:Math.min(1,Math.max(0,t-2.4)*2.5)}))
 }
