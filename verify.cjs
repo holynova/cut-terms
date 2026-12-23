@@ -14,7 +14,7 @@ async function verify(browser,width){
  await page.goto(url)
  assert.deepEqual(errors,[])
  const hashes=await page.locator('nav a').evaluateAll(links=>links.map(a=>a.hash))
- assert.equal(new Set(hashes).size,50)
+ assert.equal(new Set(hashes).size,100)
  assert.match(await page.innerText('h1')+await page.innerText('#en'),/B.roll/i)
  const results=await page.evaluate(async hashes=>{
   const failures=[],titles=new Set(),prompts=new Set()
@@ -42,6 +42,13 @@ async function verify(browser,width){
     frames.add(img.toDataURL())
    }
    check(frames.size>1,'no motion')
+   if(hash==='#j-cut'||hash==='#l-cut'){
+    const c=get('canvas').getContext('2d')
+    const audible=(x,y)=>Math.max(...c.getImageData(x,y,1,1).data.slice(0,3))>150
+    const second=230+5*90
+    check(audible(second,434)===(hash==='#l-cut'),'train audio')
+    check(audible(second,532)===(hash==='#j-cut'),'harbor audio')
+   }
    check(text('time')==='00:00:03:23','scrub')
    get('#forward').click()
    check(text('time')==='00:00:00:00','step')
@@ -68,7 +75,7 @@ async function verify(browser,width){
   return {failures,titles:titles.size,prompts:prompts.size}
  },hashes)
  assert.deepEqual(errors,[])
- assert.deepEqual(results,{failures:[],titles:50,prompts:100})
+ assert.deepEqual(results,{failures:[],titles:100,prompts:200})
  await page.fill('#search','broll')
  await page.locator('nav a[href="#b-roll"]').click()
  await page.waitForSelector('nav a[href="#b-roll"][aria-current]')

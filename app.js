@@ -79,7 +79,7 @@ function language(){
  $('book').textContent=tr('视频术语图鉴　 /　 ','Video glossary  /  ')
  $('search').placeholder=tr('输入中英文搜术语','Search EN / Chinese')
  const filter=$('filter'), selected=filter.value
- filter.replaceChildren(new Option(tr('全部分类','All categories')+' · '+terms.length,''))
+ filter.replaceChildren(new Option(tr('全部分类','All')+' · '+terms.length,''))
  for(const [key,label] of categories)filter.add(new Option(tr(...label),key))
  filter.value=selected
  for(const [id,cn,en] of [
