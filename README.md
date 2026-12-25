@@ -2,9 +2,9 @@
 
 这个静态网页用 4 秒无声动画讲解 100 条拍摄与剪辑术语，方便新手对着动态画面理解常见概念。访问[在线体验](https://cut-terms.xiaosang.cc/)或查看 [GitHub 仓库](https://github.com/holynova/cut-terms)就能马上开始，需要离线查看时用浏览器打开本地的 [index.html](index.html) 即可。页面默认开启中英对照，在语言菜单里选择 English 或中文会切换主显示语言。提示词旁边另有单独按钮，用来指定复制文本的语言，页面底部也支持生成带二维码的词条分享卡片。
 
-![切点 Cutpoint 界面截图](assets/screenshot.png)
+![切点 Cutpoint 动态封面：声音先入 J-Cut、焦点转移与升格双屏对比](assets/demo.gif)
 
-![B-Roll 4 秒无声动态演示](assets/demo.gif)
+[下载高清无声演示视频 (MP4)](assets/demo.mp4)
 
 <table>
   <tr>
