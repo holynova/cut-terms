@@ -11,3 +11,83 @@ const aliases = [
   ['仰拍 俯拍 平视', 'angle'],
   ['太平淡 没有故事', 'reaction cutaway montage'],
 ]
+
+const sections = [
+  ['拍摄', 'Shots', '景别 运镜 构图 拍摄帧率'],
+  ['叙事', 'Story', '导演练习 人物对话 叙事剪辑'],
+  ['光色', 'Light', '镜头与曝光 布光与色彩'],
+  ['剪辑', 'Editing', '镜头切换 画面转场 时间处理 时间线编辑 合成与动画'],
+  ['声音', 'Audio', '声音剪辑'],
+]
+const newGroups = {
+  'high-angle': '构图',
+  'fade-out': '画面转场',
+  locked: '运镜',
+  ambience: '声音剪辑',
+  foley: '声音剪辑',
+}
+const lessons = [
+  [
+    '怎么用四个镜头讲清一件事？',
+    'How can four shots tell a story?',
+    'establishing medium-shot close-up insert',
+    '先找地点。|接着看谁在做什么。|靠近杯口，确认倒进了什么。|最后一张字条改变了你对这杯咖啡的理解吗？',
+    'Locate the café.|Identify the person behind the counter.|Move close enough to see what is being poured.|What does the note tell you about the cup?',
+    '把留言换成拉花。还能看出咖啡是给谁的吗？',
+    'Replace the note with latte art. Can you still tell who the coffee is for?',
+  ],
+  [
+    '画面太乱，先看哪里？',
+    'Where should the eye go?',
+    'full-shot medium-close extreme-close rack-focus',
+    '看清人物和环境的关系。|再靠近一点，看表情。|只留下最重要的细节。|机位不动，只把焦点移到另一件物品上。',
+    'See how the person fits into the space.|Move closer to read the expression.|Isolate the key detail.|Keep the camera still and shift focus.',
+    '让最后一镜缓慢放大，看看字条会不会被裁掉。',
+    'Zoom slowly on the last shot. Does the note stay in the frame?',
+  ],
+  [
+    '镜头怎么总在乱动？',
+    'Why does the camera drift?',
+    'locked blocking dolly-in zoom-in',
+    '拿画框边缘当参照。|让人物移动，背景保持不动。|看主体靠近时，背景怎样变化。|对比上一镜，背景也一起放大了吗？',
+    'Watch the frame edges.|Move the subject against a fixed background.|Watch the background as the camera moves in.|Does the background scale with the subject?',
+    '给咖啡师这一镜打开再关闭缓慢放大。哪种更安静？',
+    'Toggle the slow zoom on the barista. Which version feels calmer?',
+  ],
+  [
+    '为什么一切镜头就穿帮？',
+    'Why does the cut feel wrong?',
+    'continuity action-cut direction axis',
+    '看杯把有没有换边。|逐帧检查水流有没有跳回去。|换景别时，骑手还朝同一侧走吗？|记住两个人各自在画面的哪一侧。',
+    'Track the cup handle.|Step through the cut and check the pour.|Does the cyclist keep moving the same way?|Track who stays on each side of the frame.',
+    '把倒咖啡的杯把调到左边，再修正。前后两镜对得上吗？',
+    'Flip the handle in the pour shot, then repair it. Does the cut match?',
+  ],
+  [
+    '怎么拍出等待的感觉？',
+    'How can a shot suggest waiting?',
+    'cutaway reaction ellipsis montage',
+    '暂时离开主动作。|看看人物怎样回应。|跳过中间过程，留下前后变化。|让多个片段一起交代时间流逝。',
+    'Leave the main action briefly.|Read the response.|Skip the middle and compare before and after.|Use several fragments to suggest time passing.',
+    '把最后一杯咖啡多留两秒。你开始期待有人出现了吗？',
+    'Hold on the cup two seconds longer. Do you expect someone to arrive?',
+  ],
+  [
+    '为什么看起来这么赶？',
+    'Why does the edit feel rushed?',
+    'pacing trim jump ramp',
+    '先比较每一镜停留多久。|只剪掉多余的开头和结尾。|动作跳过一段，意思还清楚吗？|对比改变镜头时长和改变动作速度。',
+    'Compare shot lengths.|Trim only the ends.|Does the action still read after skipping a beat?|Compare retiming motion with shortening a shot.',
+    '从店外匀半秒给留言。正常播放时能读完吗？',
+    'Give half a second from the exterior to the note. Can you read it in time?',
+  ],
+  [
+    '闭上眼能听出是咖啡馆吗？',
+    'Can you hear the café?',
+    'ambience foley sync-sound j-cut l-cut',
+    '先听空间里持续的声音。|再找出动作发出的声音。|检查落点和声音是否同时出现。|画面没切，先听下一场。|画面已切，听上一场留了多久。',
+    'Listen to the room.|Pick out the action.|Match sound to contact.|Hear the next scene before you see it.|Listen for sound lingering after a cut.',
+    '最后一镜选杯子落桌。打开环境声和落杯声，闭眼猜落点。',
+    'Choose Cup landing and enable both sounds. Guess the landing with your eyes closed.',
+  ],
+]

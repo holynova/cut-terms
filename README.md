@@ -18,15 +18,21 @@
 
 搜索「接不上」「镜头乱动」可以找到相关术语。左右键逐帧看，空格暂停。声音先入、声音延续、声画同步、环境声和拟音可以点按试听。页尾的咖啡店剪辑台可练习连戏和声画配合。
 
-首页展示九个精选术语。「更多分类」里可以浏览全部 112 个词条。中英文可独立切换，组合和参数保存在当前浏览器。下载源码后直接打开 [index.html](index.html) 即可离线使用。
+## 查词典与按问题学
+
+词典一次列出 112 个词条。侧栏按五组列出 15 个分类及各自的词条数，手机上目录位于画面上方。鼠标停在卡片上可循环看演示，也可以用键盘聚焦卡片。
+
+「按问题学」有七组练习。例如搜索「接不上」，依次观察连戏、动作衔接、画面运动方向和 180 度规则，再到剪辑台修正穿帮。学习中可随时回查词典，浏览器记住每组的进度。
+
+中英文可独立切换，组合和参数保存在当前浏览器。下载源码后直接打开 [index.html](index.html) 即可离线使用。
 
 ## English
 
-Open [index.html](index.html) and switch the language in the top right. Step through a shot, change the order and duration of the café scenes, then copy the resulting shot list as a prompt. Browse all 112 terms from the category menu. Your settings stay in the browser.
+Open [index.html](index.html) and switch the language in the top right. Step through a shot, change the order and duration of the café scenes, then copy the resulting shot list as a prompt. Use the sidebar to browse 112 terms or open Guides to resume one of seven practical sequences. Your settings stay in the browser.
 
 ## 开发与验证
 
-页面使用原生 JavaScript 和 Canvas。[catalog.js](catalog.js) 组织精选词条和组合演示，[curriculum.js](curriculum.js) 保存搜索别名，[practice.js](practice.js) 提供独立练习。旧词条链接和练习链接继续可用。
+页面使用原生 JavaScript 和 Canvas。[catalog.js](catalog.js) 组织精选词条和组合演示，[curriculum.js](curriculum.js) 定义分类、学习路径和搜索别名，[practice.js](practice.js) 提供独立练习。旧词条链接和练习链接继续可用。
 
 安装 Chrome 后在项目目录运行以下命令。
 
@@ -34,6 +40,7 @@ Open [index.html](index.html) and switch the language in the top right. Step thr
 pnpm add -D playwright
 node verify.cjs
 node learn.test.cjs
+node dual.cjs
 ```
 
 MIT · [许可证](LICENSE)
