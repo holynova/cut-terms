@@ -124,14 +124,14 @@
     )
   }
   function footer() {
-    const repo = 'https://github.com/holynova/' + storageKey
+    const repo = 'https://github.com/holynova/cut-terms'
     return (
       '<footer><a href="#studio-1">' +
       tr('咖啡店剪辑台', 'Café studio') +
       ' ↗</a><a id="repoLink" target="_blank" rel="noopener noreferrer" href="' +
       repo +
       '">' +
-      tr('源代码', 'Source') +
+      tr('源代码', 'Source') + ' v0.5.0' +
       ' ↗</a></footer>'
     )
   }
