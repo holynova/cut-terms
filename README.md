@@ -1,6 +1,17 @@
 # 切点 · Cutpoint
 
-这个静态网页用 4 秒无声动画讲解 100 条拍摄与剪辑术语，方便新手对着动态画面理解常见概念。访问[在线体验](https://holynova.github.io/cut-terms/)就能马上开始，需要离线查看时用浏览器打开本地的 [index.html](index.html) 即可。页面默认开启中英对照，在语言菜单里选择 English 或中文会切换主显示语言。提示词旁边另有单独按钮，用来指定复制文本的语言。
+这个静态网页用 4 秒无声动画讲解 100 条拍摄与剪辑术语，方便新手对着动态画面理解常见概念。访问[在线体验](https://cut-terms.xiaosang.cc/)或查看 [GitHub 仓库](https://github.com/holynova/cut-terms)就能马上开始，需要离线查看时用浏览器打开本地的 [index.html](index.html) 即可。页面默认开启中英对照，在语言菜单里选择 English 或中文会切换主显示语言。提示词旁边另有单独按钮，用来指定复制文本的语言，页面底部也支持生成带二维码的词条分享卡片。
+
+![切点 Cutpoint 界面截图](assets/screenshot.png)
+
+![B-Roll 4 秒无声动态演示](assets/demo.gif)
+
+<table>
+  <tr>
+    <td><img src="assets/screenshot-mobile.png" alt="移动端界面截图" width="220"></td>
+    <td><img src="assets/qr.png" alt="在线体验二维码" width="160"><br><sub>扫码打开在线演示<br><code>https://cut-terms.xiaosang.cc/</code></sub></td>
+  </tr>
+</table>
 
 ## 从咖啡店访谈到街头骑行
 
@@ -35,4 +46,8 @@ pnpm add -D playwright
 node verify.cjs
 ```
 
-项目按场景和功能拆分了脚本文件。转场效果与时间处理注册在 [terms.js](terms.js) 中。咖啡店、人物对话和骑行三类词条分别保存在 [story.js](story.js)、[dialogue.js](dialogue.js) 与 [street.js](street.js) 里。列车和港口画面则由 [film.js](film.js) 与 [harbor.js](harbor.js) 各自绘制。[optics.js](optics.js) 绘制静物棚拍，[post.js](post.js) 演示合成与时间线操作，[sound.js](sound.js) 绘制声音剪辑示意。新增词条时调用 `lesson`，按顺序传入唯一 ID、中英文名称、分类、解释、实例、提示词、等长时间线区块和按秒绘制的函数。
+项目按场景和功能拆分了脚本文件。转场效果与时间处理注册在 [terms.js](terms.js) 中。咖啡店、人物对话和骑行三类词条分别保存在 [story.js](story.js)、[dialogue.js](dialogue.js) 与 [street.js](street.js) 里。列车和港口画面则由 [film.js](film.js) 与 [harbor.js](harbor.js) 各自绘制。[optics.js](optics.js) 绘制静物棚拍，[post.js](post.js) 演示合成与时间线操作，[sound.js](sound.js) 绘制声音剪辑示意，[share-card.js](share-card.js) 与内置离线 [vendor/qrcode.min.js](vendor/qrcode.min.js) 负责生成带二维码的分享卡片。新增词条时调用 `lesson`，按顺序传入唯一 ID、中英文名称、分类、解释、实例、提示词、等长时间线区块和按秒绘制的函数。
+
+## License
+
+MIT License · 详见 [LICENSE](LICENSE)。

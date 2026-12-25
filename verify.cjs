@@ -7,7 +7,9 @@ async function verify(browser,width){
  page.setDefaultTimeout(3000)
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- page.on('requestfailed',r=>errors.push(r.url()))
+ page.on('requestfailed',r=>{
+  if(!r.url().startsWith('https://cloud.umami.is/'))errors.push(r.url())
+ })
  await page.addInitScript(()=>{
   Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}})
  })
@@ -88,6 +90,12 @@ async function verify(browser,width){
  await page.waitForFunction(()=>Number(document.querySelector('#seek').value)>1)
  await page.reload()
  assert.equal(await page.innerText('#category'),'景别')
+ assert.equal(await page.getAttribute('#repoLink','href'),'https://github.com/holynova/cut-terms')
+ assert.equal(await page.getAttribute('link[rel="icon"]','href'),'favicon.svg')
+ await page.click('#shareBtn')
+ await page.waitForSelector('#shareDialog[open]')
+ await page.waitForFunction(()=>document.querySelector('#shareCanvas').width===1080&&!document.querySelector('#shareDownload').disabled)
+ await page.click('#shareClose')
  assert.deepEqual(errors,[])
  await page.close()
  console.log(width,'PASS',results)

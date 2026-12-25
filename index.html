@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>切点 · 视频术语图鉴</title>
+<meta name="description" content="用 4 秒 24 fps 无声动画直观讲解 100 条拍摄与剪辑术语，支持中英双语对照、逐帧拖动与离线使用。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="切点 · Cutpoint 视频术语图鉴">
+<meta property="og:description" content="100 条拍摄与剪辑术语的 24 fps 动态演示，支持中英对照、逐帧对比与离线运行。">
+<meta property="og:url" content="https://cut-terms.xiaosang.cc/">
+<meta property="og:image" content="https://cut-terms.xiaosang.cc/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="切点 · Cutpoint 视频术语图鉴">
+<meta name="twitter:description" content="100 条拍摄与剪辑术语的 24 fps 动态演示，支持中英对照与离线使用。">
+<meta name="twitter:image" content="https://cut-terms.xiaosang.cc/assets/og-image.png">
 <link rel="stylesheet" href="style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
 </head>
 <body>
 <aside>
@@ -32,16 +44,35 @@
 <article><h2 id="sampleTitle">拍摄实例</h2><p id="example"></p><p class="translation" id="sampleEn" lang="en"></p></article>
 <article><h2>AI Prompt <span><button id="promptLang">EN</button> <button id="copy">复制提示词</button></span></h2><p id="prompt"></p></article>
 </footer>
+<div class="site-links">
+<div>
+<button id="shareBtn" type="button">分享词条</button>
+<a id="repoLink" href="https://github.com/holynova/cut-terms" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<span>MIT License · Offline ready</span>
+</div>
 </main>
-<script src="film.js"></script>
-<script src="harbor.js"></script>
-<script src="terms.js"></script>
-<script src="story.js"></script>
-<script src="dialogue.js"></script>
-<script src="street.js"></script>
-<script src="optics.js"></script>
-<script src="post.js"></script>
-<script src="sound.js"></script>
-<script src="app.js"></script>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+<div class="share-head"><h2 id="shareTitle">分享词条卡片</h2><button id="shareClose" type="button" aria-label="关闭">✕</button></div>
+<div class="share-preview"><canvas id="shareCanvas" aria-label="分享卡预览"></canvas></div>
+<div class="share-actions">
+<button id="shareDownload" type="button">下载 PNG</button>
+<button id="shareNative" type="button" hidden>系统分享</button>
+<button id="shareCopy" type="button">复制链接</button>
+</div>
+<p id="shareStatus" aria-live="polite"></p>
+</dialog>
+<script defer src="vendor/qrcode.min.js"></script>
+<script defer src="share-card.js"></script>
+<script defer src="film.js"></script>
+<script defer src="harbor.js"></script>
+<script defer src="terms.js"></script>
+<script defer src="story.js"></script>
+<script defer src="dialogue.js"></script>
+<script defer src="street.js"></script>
+<script defer src="optics.js"></script>
+<script defer src="post.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

@@ -87,6 +87,7 @@ function language(){
   ['back','上一帧','Previous frame'],['forward','下一帧','Next frame'],
   ['seek','拖动播放头','Scrub timeline'],['filter','分类','Category'],['search','搜索术语','Search terms']
  ])$(id).setAttribute('aria-label',tr(cn,en))
+ $('shareBtn').textContent=tr('分享词条','Share')
  nav.setAttribute('aria-label',tr('词条','Terms'))
  document.querySelector('section').setAttribute('aria-label',tr('演示监视器','Preview'))
 }
@@ -175,8 +176,21 @@ $('copy').onclick=async()=>{
  clearTimeout(copyTimer)
  copyTimer=setTimeout(promptText,1700)
 }
+$('shareBtn').onclick=()=>{
+ window.CutShare?.open({
+  id:active.id,
+  en:english,
+  title:tr(...active.name),
+  altTitle:active.name[english?0:1],
+  category:tr(...active.category),
+  indexLabel:pad(terms.indexOf(active)+1)+' / '+terms.length,
+  definition:tr(...active.definition),
+  subDefinition:$('language').value==='both'?active.definition[1]:'',
+  sourceCanvas:canvas
+ })
+}
 window.onkeydown=e=>{
- if(e.target.matches('input,button,select')||e.metaKey||e.ctrlKey||e.altKey)return
+ if($('shareDialog').open||e.target.matches('input,button,select')||e.metaKey||e.ctrlKey||e.altKey)return
  if(e.key==='ArrowLeft')move(frame-1)
  if(e.key==='ArrowRight')move(frame+1)
  if(e.code==='Space'){e.preventDefault();run(!playing)}
