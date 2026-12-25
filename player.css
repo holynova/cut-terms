@@ -1,0 +1,27 @@
+.transport{padding:9px 20px;font-family:var(--mono);border-bottom:1px solid var(--line)}
+time,.transport>*:last-child{flex:1}
+.transport>span{text-align:right}
+time{color:var(--gold)}
+.transport button{font-size:16px;color:white}
+#play{color:var(--gold);font-size:19px}
+.timeline{position:relative;margin:12px 20px 18px}
+.ruler{font:11px var(--mono);color:#b7b7bd;padding-bottom:10px;background:repeating-linear-gradient(90deg,#64646a 0 1px,transparent 1px 5%) bottom/100% 5px no-repeat}
+#track{gap:2px;margin-top:4px}
+#track span{border-radius:3px;background:#895436;color:#ffe3c8;padding:8px 6px;font:12px var(--mono);flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+#track span:nth-child(even){background:#345977;color:#dbedff}
+#needle{position:absolute;top:0;bottom:-6px;border-left:2px solid var(--gold)}
+#needle::before{content:"";position:absolute;left:-6px;width:10px;height:12px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)}
+#seek{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+.timeline:focus-within{outline:1px solid #67676d;outline-offset:5px}
+#lesson canvas{width:100%;cursor:pointer}
+.transport,.ruler{justify-content:space-between}
+.transport{font-size:13px;color:var(--dim)}
+.transport button{border:none}
+#track span{min-width:0;text-overflow:ellipsis}
+#voice{background:#23493f;color:#c1f2d9;text-align:center;font-size:12px;margin-top:4px}
+@media(max-width:600px){
+ .transport{font-size:11px;padding:7px}
+ .transport button{padding:6px}
+ .timeline{margin:12px}
+ #track span{font-size:11px;padding:6px 2px}
+}

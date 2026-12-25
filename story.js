@@ -108,6 +108,12 @@
   }
   c.restore()
  }
+ window.drawCup=u=>{
+  c.save()
+  c.scale(2,2);bench();counter()
+  mug(350,276-140*Math.max(0,1-2*u)**1.6,2.1,u)
+  c.restore()
+ }
  function host(t){
   bench()
   const bob=sin(t*5)*2

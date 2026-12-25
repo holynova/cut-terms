@@ -1,0 +1,45 @@
+const course={
+ brand:['切点','Cutpoint'],project:['咖啡店的清晨','Morning at the café'],try:['进入剪辑台 ↗','Edit short ↗'],
+ placeholder:['搜问题或术语，如「接不上」','Search a problem or term'],
+ // Each chapter groups demonstrations around a creative decision.
+ chapters:[
+ [['分镜与故事','Storyboards'],['怎样用几个镜头讲清一件事？','How do a few shots tell a story?'],'storyboard shot-list establishing sequence',
+ ['给熟客留一杯咖啡。把店外、咖啡师、倒咖啡和留言排成一段，试着拿掉留言再看。','Arrange the shop, barista, pour and note into a story about a regular. Try removing the note.'],
+ ['给第一次看的朋友播放。对方能说出地点、谁在做什么、这杯咖啡留给谁吗？','Can a new viewer tell where we are, what the barista did and who the cup is for?'],
+ ['如果只想拍一支产品短片，最后一个镜头也可以停在拉花上。','For a product film, you could end on the latte art instead.']],
+ [['景别与构图','Framing'],['观众应该先看到哪里？','Where should we look first?'],'full-shot medium-shot close-up extreme-close depth-of-field rack-focus',
+ ['从看清动作的画面切到能读清留言的细节。','Cut from a clear view of the action to a readable detail of the note.'],
+ ['遮住字幕，只看画面。你能看清是谁在倒咖啡，也能读清杯上的字吗？','Hide captions. Can you identify the person pouring and read the note?'],
+ ['特写会丢掉环境信息。需要交代人物关系时，先退远一点。','Close-ups hide context. Pull back when relationships matter.']],
+ [['机位与运动','Camera movement'],['怎么让人动，镜头不乱动？','How can the subject move without camera drift?'],'locked blocking angle pan truck tracking dolly-in zoom-in',
+ ['先保持机位不动，看杯子和背景的位置。再试一次推近。','Hold the camera still, watch the cup and background, then try a push-in.'],
+ ['用窗框作参照。能说出哪一版是主体在移动，哪一版是画面在放大吗？','Use the window as a reference. Did the subject move or did the image enlarge?'],
+ ['要让观众安静观察一个动作时，试试全程固定。','A locked camera gives viewers time to observe a gesture.']],
+ [['剪辑与连戏','Continuity'],['为什么一切镜头就穿帮？','Why does the cut feel wrong?'],'continuity action-cut hard direction axis cross-axis eyeline',
+ ['把倒咖啡的杯把改成朝左，看看下一镜有没有穿帮，再试着修正。','Flip the pour so the handle faces left. Check the next shot and repair the mismatch.'],
+ ['逐帧看交接处，动作只发生一次，杯把没有换边，液面也没有退回去。','Step through the edit. The pour happens once, the handle stays put and the level never drops.'],
+ ['如果原素材把左右手换了，单靠修剪时间很难补救。只重做出错的那一镜。','If the hand changes, regenerate just that shot. Timing alone may not fix it.']],
+ [['叙事与情绪','Story editing'],['怎么拍出等待的感觉？','How do you show someone waiting?'],'cutaway insert reaction b-roll ellipsis montage',
+ ['试着延长最后一杯咖啡的停留时间，让观众等一等没有出现的熟客。','Hold the last cup a little longer to make us wait for the absent regular.'],
+ ['把时钟、人物反应或杯子细节插入主动作。换一个镜头后，观众关心的事情有没有改变？','Insert a clock, reaction or detail. Does the viewer now care about something different?'],
+ ['如果新镜头没有提供线索，也没有改变感受，试试删掉。','Remove an insert if it adds no clue and changes no feeling.']],
+ [['时间与节奏','Pacing'],['同样的素材，为什么看着赶？','Why does the same footage feel rushed?'],'pacing trim jump ramp freeze',
+ ['保持总时长不变，从店外镜头匀出一秒给杯上的留言。','Move one second from the exterior to the note. Keep the runtime fixed.'],
+ ['第一遍正常播放就读完留言，前面的动作也没有跳过关键步骤。','Read the note at normal speed without losing an important step earlier.'],
+ ['动作本身太快才考虑变速。信息来不及读完，先延长镜头。','Extend the shot for reading time. Retime the clip if the action itself is too fast.']],
+ [['声音与氛围','Sound & mood'],['闭上眼，能听见咖啡店吗？','Can you hear the café with your eyes shut?'],'ambience foley j-cut l-cut sync-sound key-light soft-light color-temperature',
+ ['给最后一镜选择「杯子落桌」。打开环境声和落杯声，听听差别。','Select Cup landing for the final shot. Enable room tone and the cup sound.'],
+ ['先只听声音猜杯子何时落桌，再看画面核对。换场景时听听声音能否先到。','Listen for the cup landing, then check the picture. Try introducing the next location by sound.'],
+ ['留一段安静的空间，能让一个很轻的动作更清楚。','A quiet pause can reveal a subtle gesture.']]
+ ],
+ aliases:[
+ ['镜头乱动 画面抖 镜头晃 固定机位 camera-drift','locked stabilization blocking'],
+ ['接不上 不连贯 穿帮 跳帧 换手','continuity action-cut trim direction'],
+ ['看不清 主体 背景太乱','close-up depth-of-field rack-focus'],
+ ['不知道怎么拍 分镜头 脚本','storyboard shot-list sequence'],
+ ['太快 太慢 太拖 节奏太快 很赶','pacing trim ramp'],
+ ['切镜头 转场','hard action-cut dissolve'],['左右反了 方向反了','direction axis cross-axis'],
+ ['放大 推近','dolly-in zoom-in'],['声音不对 音效 声画不同步','foley sync-sound ambience'],
+ ['仰拍 俯拍 平视','angle'],['太平淡 没有故事','reaction cutaway montage']
+ ]
+}

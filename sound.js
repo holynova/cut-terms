@@ -16,7 +16,7 @@
   else harbor(t-2)
   ctx.restore()
   rect(893,0,547,372,dark)
-  label(tr('无声示意','Silent diagram'),940,60,32,mint)
+  label(['j-cut','l-cut','sync-sound'].includes(active.id)?tr('声画时间线','Sound timeline'):tr('无声示意','Silent diagram'),940,60,32,mint)
   label(t<2?tr('A   列车','A   Train'):tr('B   海港','B   Harbor'),940,141,53)
   label(t.toFixed(2)+' s',940,223,47,amber)
   label(tr('画面切点  2.00 s','Picture cut  2.00 s'),940,318,32)

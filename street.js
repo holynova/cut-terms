@@ -256,5 +256,5 @@ const streetShot=(()=>{
  ["恐怖游戏遇险、角色晕眩或漫画分镜里常用它搅动情绪。同样一段平平整整的海边骑行，镜头一歪，大路瞬间看着像在爬陡坡。","Horror games and comic panels often tilt the frame when a character is dizzy or in danger. In the exact same seaside ride, slanting the camera suddenly makes a flat path look like a steep hill."],
  ["全程把骑手稳在画面正中央跟拍，前两秒保持地平线完全水平，后两秒把画面逆时针旋转倾斜约 12 度。","Track the cyclist centered in the frame throughout. Keep the horizon completely level for the first two seconds, then roll the camera counterclockwise by about 12 degrees for the remaining two seconds."],
  ['水平|倾斜','Level|Tilted'],t=>scene(t,{travel:160+t*280-720,roll:t<2?0:-Math.PI/15}))
- return t=>scene(t)
+ return scene
 })()

@@ -224,7 +224,7 @@
     ctx.fillStyle = '#a4a5ac';
     ctx.font = `400 22px ${sans}`;
     ctx.fillText(
-      en ? '100 filming & editing terms · Works offline' : '100 条拍摄与剪辑术语 · 中英双语离线可用',
+      en ? 'Direct your first short · Works offline' : '从分镜到剪辑 · 中英双语离线可用',
       INNER_X,
       y + 100
     );

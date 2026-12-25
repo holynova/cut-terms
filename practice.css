@@ -1,0 +1,16 @@
+.coffee{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.coffee canvas{width:100%;cursor:pointer}
+.coffee .tools,.coffee label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.coffee .tools{padding:10px 16px;border-top:1px solid var(--line)}
+.coffee input{accent-color:var(--accent)}
+.coffee input[type=range]{flex:1;width:80px}
+.coffee output,.coffee .num{font:13px var(--mono);color:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 16px 14px}
+.strip button{padding:3px;overflow:hidden}
+.strip span{font:12px var(--mono)}
+.coffee button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#393222}
+.coffee button:disabled{opacity:.4;cursor:default}
+.coffee [data-do=copy]{margin-left:auto;color:var(--accent)}
+.coffee pre,.coffee .advice{font:14px/1.8 system-ui;white-space:pre-wrap;color:#cbccd1;margin:0;padding:0 16px 16px}
+.coffee .advice{color:var(--accent);font-size:13px}
+@media(max-width:500px){.coffee .tools{padding:10px 8px;gap:6px}.strip{gap:3px;padding:4px}.strip span{font-size:10px}.coffee .tools button{padding:5px 7px}}
