@@ -67,13 +67,13 @@
   rect(310,81,100,122,'#c07a50')
   rect(403,181,6,28,cream)
   rect(83,0,554,61,'#123d40')
-  writing('C A F É    L U N A',360,42,30,cream)
+  writing(tr('月 光 咖 啡 馆','C A F É    L U N A'),360,42,30,cream)
   for(let i=0;i<20;i++)rect(70+i*29,61,29,44+sin(t*3+i*.4),i%2?cream:'#d35337',[0,0,12,12])
   rect(0,271,720,29,'#e6976c')
   line(0,283,720,283,2,wood)
   plant(113,221,1.1);plant(605,233,.82)
   c.save();c.translate(360,154);c.rotate(.1*sin(4*t))
-  rect(-40,-16,80,32,'#183543',3);writing('OPEN',0,7,19,cream);c.restore()
+  rect(-40,-16,80,32,'#183543',3);writing(tr('营业中','OPEN'),0,7,19,cream);c.restore()
   lights(t)
  }
  function bench(){
@@ -204,6 +204,29 @@
  }
  function detail(t){pour(t,true)}
  function filled(t){pour(t,false,true)}
+ window.cafeFrame=(i,progress)=>{
+  c.save();c.scale(c.canvas.width/720,c.canvas.height/300)
+  let t=progress*3.2
+  if(i===0)street(t)
+  if(i===1)host(t)
+  if(i===2)detail(t)
+  if(i===3){
+   const z=1+.72*(.5-.5*cos(PI*progress))
+   c.save();c.translate(344,197);c.scale(1+(z-1)*.43,1+(z-1)*.43);c.translate(-344,-197);bench();c.restore()
+   c.translate(344,197);c.scale(z,z);c.translate(-344,-197);counter();mug(344,259,1.66,t)
+  }
+  if(i===4)latte(t)
+  if(i===5)clock(t)
+  if(i===6)pour(t,progress>=.5)
+  if(i===7){
+   latte(t)
+   c.save();c.translate(331,165);c.rotate(-.11)
+   rect(-142,-40,290,97,'#4c1e2966');rect(-146,-48,290,96,'#fff0c4')
+   c.fillStyle='#41291b';c.textAlign='center';c.font='bold '+tr(34,27)+'px serif';c.fillText(tr('老陈，照旧','Your usual, Chen'),0,10);c.restore()
+  }
+  if(i===8){filled(t);rect(0,0,720,300,'rgba(0,0,0,'+Math.max(0,Math.min(1,(progress-.24)/.73))+')')}
+  c.restore()
+ }
  function sequence(...shots){
   return t=>{
    c.save()

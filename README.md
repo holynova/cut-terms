@@ -1,30 +1,34 @@
-# 切点 · Cutpoint
+# 切点 · 视频术语图鉴
 
-[在线体验 · Live demo](https://cut-terms.xiaosang.cc/) · [实战练习 · Studio](https://cut-terms.xiaosang.cc/#studio-1) · [下载离线版 · Download](https://github.com/holynova/cut-terms/releases/latest) · [English](#english)
+[在线体验](https://cut-terms.xiaosang.cc/) · [下载已发布版本](https://github.com/holynova/cut-terms/releases/latest) · [English](#english)
 
-用一支咖啡店短片练习给 AI 视频提修改意见。下载项目后打开 [index.html](index.html)，或从[分镜](https://cut-terms.xiaosang.cc/#learn-storyboard)开始。七节课依次讲分镜、构图、镜头运动、连戏、叙事、节奏和声音。每节课都可以切换术语，看同一个问题有哪些处理方法。
+点开一幅画面，逐帧看一个术语。点「＋」把镜头排成短片，再复制带时长的分镜提示词。
 
-[![课程与练习演示 · Lesson and practice preview](assets/demo.gif)](https://cut-terms.xiaosang.cc/)
+[![术语与组合演示](assets/demo.gif)](https://cut-terms.xiaosang.cc/)
 
-[桌面截图 · Desktop](assets/screenshot.png) · [手机截图 · Mobile](assets/screenshot-mobile.png) · [演示视频 · MP4](assets/demo.mp4)
+[桌面截图](assets/screenshot.png) · [手机截图](assets/screenshot-mobile.png) · [演示视频](assets/demo.mp4)
 
-<a href="https://cut-terms.xiaosang.cc/"><img src="assets/qr.png" alt="扫码打开在线版 · Scan to open the demo" width="128"></a>
+<a href="https://cut-terms.xiaosang.cc/"><img src="assets/qr.png" alt="扫码打开在线版" width="128"></a>
 
-## 试剪给熟客留的一杯咖啡
+## 试剪「熟客的早晨」
 
-1. 在[剪辑台](https://cut-terms.xiaosang.cc/#studio-1)选中第四格，把「熟客留言」换成「拉花」。从头播放，想想第一次看的观众还能不能猜到咖啡留给谁。
-2. 换回留言。试着把倒咖啡的杯把改到左边，观察下一镜。修正方向，再缩短前两镜，给末尾多留一秒。
-3. 选择「杯子落桌」，试开环境声和落杯声。试听使用浏览器合成的示意音效。复制镜头清单后，可以将其交给创作工具。剪辑台编辑内置插画分镜，不会上传素材或调用外部生成服务。
+1. 进入「组合短片」，依次看店外、咖啡师、倒咖啡和杯边的字条。
+2. 把「插入镜头」移到开头再播放。观众会在什么时候知道这杯咖啡是给谁的？
+3. 缩短店外的镜头，给字条多留一秒。打开「提示词」，可以编辑并复制当前镜头顺序和时长。
 
-用「接不上」「镜头乱动」搜索问题，或在词条库按分类浏览。原有的 [B-Roll](https://cut-terms.xiaosang.cc/#b-roll)、[动作衔接](https://cut-terms.xiaosang.cc/#action-cut)等链接保留。用左右键逐帧查看，空格暂停。声音先入、声音延续、声画同步、环境声和拟音支持点按试听，其余音频处理演示用波形说明。
+搜索「接不上」「镜头乱动」可以找到相关术语。左右键逐帧看，空格暂停。声音先入、声音延续、声画同步、环境声和拟音可以点按试听。页尾的咖啡店剪辑台可练习连戏和声画配合。
+
+首页展示九个精选术语。「更多分类」里可以浏览全部 112 个词条。中英文可独立切换，组合和参数保存在当前浏览器。下载源码后直接打开 [index.html](index.html) 即可离线使用。
 
 ## English
 
-Open [the first lesson](https://cut-terms.xiaosang.cc/#learn-storyboard), select English, and edit the café sequence in [the studio](https://cut-terms.xiaosang.cc/#studio-1). Compare shot order, pacing and sound. Copy the shot list to your creative tool. Progress and shot choices stay in your browser.
+Open [index.html](index.html) and switch the language in the top right. Step through a shot, change the order and duration of the café scenes, then copy the resulting shot list as a prompt. Browse all 112 terms from the category menu. Your settings stay in the browser.
 
 ## 开发与验证
 
-页面使用原生 JavaScript 和 Canvas。课程和搜索别名在 [curriculum.js](curriculum.js)，剪辑台在 [practice.js](practice.js)，新演示在 [extra.js](extra.js)。保留已有词条 ID 以兼容分享链接。安装 Chrome 和 Playwright 后运行测试。
+页面使用原生 JavaScript 和 Canvas。[catalog.js](catalog.js) 组织精选词条和组合演示，[curriculum.js](curriculum.js) 保存搜索别名，[practice.js](practice.js) 提供独立练习。旧词条链接和练习链接继续可用。
+
+安装 Chrome 后在项目目录运行以下命令。
 
 ```sh
 pnpm add -D playwright
