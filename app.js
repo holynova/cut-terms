@@ -131,7 +131,7 @@ Frames.ready(() => {
       ' ↗</a><a id="repoLink" target="_blank" rel="noopener noreferrer" href="' +
       repo +
       '">' +
-      tr('源代码', 'Source') + ' v0.5.0' +
+      tr('源代码', 'Source') + ' v0.6.0' +
       ' ↗</a></footer>'
     )
   }
