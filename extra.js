@@ -1,24 +1,7 @@
 {
  const edit=['导演练习','Directing']
- const cut=(id,t)=>terms.find(x=>x.id===id).render(t)
  const stages=[['店外','Exterior'],['咖啡师','Barista'],['倒咖啡','Pour'],['留杯','Reserved']]
- function cafe(i,t,flip=false){
-  ctx.save()
-  if(i===0)cut('establishing',t%2)
-  if(i===1)cut('a-roll',t)
-  if(i===2)cut('insert',1+t%2)
-  if(i===3){
-   cut('sequence',3+t%1)
-   ctx.translate(685,338);ctx.rotate(-.09)
-   ctx.fillStyle='#3d211b44';ctx.fillRect(-268,-78,560,180)
-   ctx.fillStyle='#ffebbb';ctx.fillRect(-280,-90,560,180)
-   ctx.textAlign='center';ctx.fillStyle='#48282a';ctx.font='bold 68px serif'
-   if(flip)ctx.scale(-1,1)
-   ctx.fillText(tr('老陈，照旧','Your usual, Chen'),0,22)
-  }
-  ctx.restore()
- }
- window.paintCafe=cafe
+ const cafe=window.paintCafe
  function panel(i,t,x,y,w,h){
   ctx.save()
   ctx.translate(x,y);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip()
@@ -68,13 +51,13 @@
  lesson('angle',['拍摄角度','Camera Angle'],edit,
  ['平视看杯身，俯拍看杯中。改变机位高度和朝向，会让观众看到不同的信息。','Eye level reveals the cup body. A high angle reveals its contents.'],
  ['想让观众看清拉花，试着把机位升高，朝下拍。仰拍则适合强调人物高度。','Move above the cup to show the pattern. A low angle can emphasize a person’s height.'],
- ['同一杯咖啡拍两个静态机位。先在桌面高度平视杯身，再从正上方垂直俯拍拉花。保持杯把朝右。','Shoot the cup at table level, then cut to an overhead shot of the latte art. Keep the handle on the right.'],['平视|俯拍','Level|Overhead'],t=>t<2?window.drawCup(.5+t/4):cut('sequence',3+t%1))
+ ['同一杯咖啡拍两个静态机位。先在桌面高度平视杯身，再从正上方垂直俯拍拉花。保持杯把朝右。','Shoot the cup at table level, then cut to an overhead shot of the latte art. Keep the handle on the right.'],['平视|俯拍','Level|Overhead'],t=>t<2?window.drawCup(.5+t/4):window.cafeFrame(4,(t-2)/2))
  lesson('continuity',['连戏','Continuity'],edit,
  ['同一个动作切换景别时，道具的状态要接得上。看第 2 秒，杯把突然换了边。','Watch the handle change sides at two seconds. Props need to retain their state across cuts.'],
  ['在剪辑台把杯把方向对齐，再比较一次。','Match the handle in the editor and compare the cut.'],
  ['补生成倒咖啡的特写。沿用前一镜的青瓷杯，杯把在右，水流与杯口相交的位置保持一致。只替换错误的特写。','Regenerate only the pour close-up. Keep the same teal cup with handle right, and match the stream at the rim.'],['杯把向右|穿帮','Right|Mismatch'],t=>{
   if(t>=2){ctx.translate(1440,0);ctx.scale(-1,1)}
-  cut('action-cut',t)
+  window.cafeFrame(6,t/4)
  })
  lesson('direction',['画面运动方向','Screen Direction'],edit,
  ['切换景别后，骑手仍从画面左侧往右走。方向相同，观众就容易认出是同一段路。','The rider continues to the right across the cut. Consistent direction helps link the shots.'],

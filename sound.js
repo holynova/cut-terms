@@ -11,29 +11,36 @@
  }
  function tracks(t,lanes){
   ctx.save()
-  ctx.scale(.62,.62)
+  ctx.beginPath();ctx.rect(0,0,1016,366);ctx.clip()
+  ctx.translate(0,-29);ctx.scale(1016/1440,1016/1440)
   if(t<2)shot(t)
   else harbor(t-2)
   ctx.restore()
-  rect(893,0,547,372,dark)
-  label(['j-cut','l-cut','sync-sound'].includes(active.id)?tr('声画时间线','Sound timeline'):tr('无声示意','Silent diagram'),940,60,32,mint)
-  label(t<2?tr('A   列车','A   Train'):tr('B   海港','B   Harbor'),940,141,53)
-  label(t.toFixed(2)+' s',940,223,47,amber)
-  label(tr('画面切点  2.00 s','Picture cut  2.00 s'),940,318,32)
-  rect(0,372,1440,228,'#10121a')
-  rect(230,382,590,7,amber);rect(820,382,590,7,blue)
+  rect(1016,0,424,366,dark)
+  const audible=['j-cut','l-cut','sync-sound'].includes(active.id)
+  label(audible?tr('声画时间线','Sound timeline'):tr('无声示意','Silent diagram'),1068,68,30,mint)
+  label(t<2?tr('列车','Train'):tr('海港','Harbor'),1068,153,54)
+  label(t.toFixed(2)+' s',1068,231,44,t<2?amber:blue)
+  label(tr('画面切点  2.00 s','Picture cut  2.00 s'),1068,321,30,'#c9d4dd')
+  rect(0,366,1440,234,'#0e121a')
+  rect(230,382,590,5,amber);rect(820,382,590,5,blue)
   for(let i=0;i<2;i++){
-   const y=443+i*98,[title,gain,color]=lanes[i]
-   label(title,26,y+12,31,color)
-   rect(230,y-42,1180,84,'#262b39')
-   rect(230,y,1180,2,'#505568')
+   const y=443+i*99,[title,gain,color]=lanes[i]
+   label(title,27,y+10,31,color)
+   ctx.fillStyle='#1e2533'
+   ctx.beginPath();ctx.roundRect(230,y-42,1180,84,10);ctx.fill()
+   rect(230,y,1180,1,'#728196')
    for(let n=0;n<236;n++){
     const s=n/59,h=gain(s)*(20+17*Math.abs(Math.sin(n*.73)*Math.cos(n*.153)))
-    if(h>0)rect(230+5*n,y-Math.min(h,40),3,Math.min(80,2*h),h>40?'#ff675f':color)
+    ctx.globalAlpha=s<=t?1:.58
+    if(h>0)rect(230+5*n,y-Math.min(h,40),3.3,Math.min(80,2*h),h>40?'#ff675f':color)
    }
+   ctx.globalAlpha=1
   }
-  rect(819,375,3,214,'#ffffff6b')
-  rect(230+t*295,372,5,222,'white')
+  rect(819,378,3,208,'#ffffff72')
+  const head=230+t*295
+  rect(head-2,372,4,214,'#fff9ea')
+  ctx.fillStyle='#fff9ea';ctx.beginPath();ctx.moveTo(head-12,366);ctx.lineTo(head+12,366);ctx.lineTo(head,389);ctx.fill()
  }
  function split(t,cut){
   tracks(t,[[tr('列车声','Train'),s=>+(s<cut),amber],[tr('海浪声','Waves'),s=>+(s>=cut),blue]])

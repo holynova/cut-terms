@@ -1,7 +1,7 @@
 {
  const effects=['合成与动画','Compositing & animation']
  const timeline=['时间线编辑','Timeline editing']
- const ink='#0d1b32',white='#fffcde',yellow='#ffcf46',aqua='#6ae6d7'
+ const ink='#131924',white='#fff8e9',yellow='#ffce71',aqua='#89e1ce'
  const progress=n=>Math.max(0,Math.min(1,n))
  const smooth=n=>n*n*(3-2*n)
  function rect(x,y,w,h,color,r=0){
@@ -24,20 +24,7 @@
   caption(x,y,text,color)
  }
  function balloon(x,y,scale=1){
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
-  for(const sign of [-1,1])line(43*sign,119,22*sign,179,ink,4)
-  rect(-27,169,54,35,'#743224',5);rect(-31,165,62,10,'#ce8047',4)
-  for(const [w,color] of [[142,'#a02b3b'],[119,'#fc7148'],[81,'#ffdf9c'],[39,'#ed4935']]){
-   ctx.beginPath()
-   ctx.moveTo(-w*.28,133)
-   ctx.bezierCurveTo(-w*.49,70,-w,-7,-w,-63)
-   ctx.bezierCurveTo(-w,-140,-w*.61,-196,0,-196)
-   ctx.bezierCurveTo(w*.61,-196,w,-140,w,-63)
-   ctx.bezierCurveTo(w,-7,w*.49,70,w*.28,133)
-   ctx.fillStyle=color;ctx.fill()
-  }
-  rect(-41,125,82,14,ink,4)
-  ctx.restore()
+  Frames.sprite(ctx,'objects',3,x,y,375*scale,.5,.5)
  }
  lesson('mask',['蒙版','Mask'],effects,
  ['蒙版限定一层画面的可见区域。圆内显示夜景，圆外保留白天的港口。','A mask limits where a layer is visible. The night shot shows through a circle over the daytime harbor.'],
@@ -45,7 +32,7 @@
  ['把同机位夜景叠在日景上。给上层加半径 210 像素的圆形蒙版，四秒内从左向右移到灯塔。','Align night footage over the daytime shot. Mask the top layer with a 210 px circle and move it right to the lighthouse over four seconds.'],
  ['港口|灯塔','Harbor|Beacon'],t=>{
   harbor(t)
-  ctx.beginPath();ctx.arc(235+848*t/4,264,210,0,Math.PI*2);ctx.clip()
+  ctx.beginPath();ctx.arc(235+965*t/4,193,210,0,Math.PI*2);ctx.clip()
   harbor(t,1)
  })
  lesson('feather',['蒙版羽化','Mask Feathering'],effects,
@@ -101,7 +88,7 @@
  ['跟踪桅杆顶部的黄色旗帜。让 07 号标签保持在旗帜上方 90 像素，用引线连接，保留船身起伏。','Track the yellow flag at the masthead. Pin the 07 label 90 px above the flag with a leader line, following the bob of the boat.'],
  ['锁定|跟随','Lock|Follow'],t=>{
   harbor(t)
-  const a=.035*Math.sin(3*t),x=215+t*151+190*Math.sin(a),y=488+4*Math.sin(t*4)-190*Math.cos(a)
+  const m=mast(t),x=m.x+190*Math.sin(m.a),y=m.y-190*Math.cos(m.a)
   line(x,y,x,y-90,ink,5);badge(x,y-90,'07')
   ctx.strokeStyle=yellow;ctx.lineWidth=6;ctx.strokeRect(x-31,y-25,62,50)
  })
@@ -171,8 +158,20 @@
    ctx.beginPath();ctx.rect(0,0,1440,600);ctx.clip();shot(t-1)
   }
  })
- const source=[coast[0],plates[0],coast[1],plates[1]]
- const tint=['#71decd','#ffaf79','#abb3ff','#ff7996']
+ // Cache contact strips from the actual footage rather than crops of an empty backdrop.
+ const stills=new Map()
+ function still(id,i){
+  const key=id*20+i
+  if(!stills.has(key)){
+   const work=canvas.cloneNode(),g=work.getContext('2d')
+   ;(id%2?shot:harbor)(i*.66+1,+(id>1),g)
+   const crop=document.createElement('canvas');crop.width=232;crop.height=206
+   crop.getContext('2d').drawImage(work,Math.min(764,100+128*i),0,676,600,0,0,232,206)
+   stills.set(key,crop)
+  }
+  return stills.get(key)
+ }
+ const tint=['#83d8c3','#eeb680','#a2b6e8','#e48a89']
  const base=[[0,0,3],[1,3,3],[2,6,3]]
  const X=s=>144+116*s
  function clip(y,[id,x,len,offset=0]){
@@ -182,29 +181,31 @@
   const start=offset*116
   for(let i=Math.floor(offset);i<offset+len;i++){
    const px=left+116*i-start
-   ctx.drawImage(source[id],(i%6)*160,0,600,600,px,y+5,116,103)
+   ctx.drawImage(still(id,i),px,y+5,116,103)
    rect(px+1,y+5,3,103,ink)
-   rect(px+5,y+8,43,36,ink,6)
-   caption(i+1,px+26,y+26,white,25)
+   if(active.id==='slip'||active.id==='slide'||active.id==='razor'){
+    rect(px+5,y+8,43,36,ink,6)
+    caption(px+26,y+26,i+1,white,25)
+   }
   }
-  caption('ABCD'[id],left+w/2,y+126,ink,30)
+  caption(left+w/2,y+126,'ABCD'[id],ink,30)
   ctx.restore()
  }
  function edit(t,clips,edge,action){
-  rect(0,0,1440,600,'#101827')
+  rect(0,0,1440,600,'#11161f')
   for(let i=0;i<11;i++){
    const x=X(i)
    line(x,73,x,551,'#2b3950',2)
-   caption(i+'s',x,46,'#a2b7cf',27)
+   caption(x,46,i+'s','#a2b7cf',27)
   }
   for(const y of [89,367]){
-   rect(125,y-8,1210,161,'#202d42',12)
-   caption(y===89?tr('原始','Before'):tr('编辑','After'),65,y+69,y===89?white:aqua,27)
+   rect(125,y-8,1210,161,'#202938',12)
+   caption(65,y+69,y===89?tr('原始','Before'):tr('编辑','After'),y===89?white:aqua,27)
   }
   for(const c of base)clip(89,c)
   for(const c of clips)clip(367,c)
   const x=X(edge)
-  line(x,337,x,542,yellow,7)
+  line(x,337,x,542,yellow,5)
   ctx.fillStyle=yellow;ctx.fill(new Path2D('M'+(x-15)+' 334h30l-15 20Z'))
   const cursor=Math.max(244,Math.min(1200,x))
   badge(cursor,300,action)

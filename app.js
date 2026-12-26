@@ -1,4 +1,4 @@
-;(() => {
+Frames.ready(() => {
   const icons = {
     play: '<path d="M6 4v16l14-8z" fill="currentColor"/>',
     pause: '<path d="M8 5v14m8-14v14" stroke-width="4"/>',
@@ -1017,4 +1017,4 @@
   window.addEventListener('hashchange', route)
   route()
   requestAnimationFrame(loop)
-})()
+})

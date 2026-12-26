@@ -40,7 +40,7 @@
    const flip=s.flip&&s.id>=2
    if(flip){ctx.translate(1440,0);ctx.scale(-1,1)}
    if(s.id===5)window.drawCup(u)
-   else if(s.id===4)terms.find(x=>x.id==='sequence').render(3+u*.98)
+   else if(s.id===4)window.cafeFrame(4,u)
    else window.paintCafe(s.id,u*1.9,flip)
    ctx.restore()
    out.drawImage(canvas,0,0,out.canvas.width,out.canvas.height)

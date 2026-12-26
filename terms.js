@@ -64,7 +64,7 @@ lesson('push',['推移转场','Push Transition'],fx,
  ["剪旅行游记或做游戏关卡切换时，用海港画面把铁路大桥一路推走，观众不用动脑就能明白地点换了，画面流向也很利落。","In a travel video or game stage switch, sliding the harbor in to push the railway bridge out signals a change of location right away with clean directional momentum."],
  ["从第 1 秒开始，让海港画面从右侧滑入，同时把铁路桥画面整体向左推出，到第 3 秒完全切换到位，整个过程两图边缘紧贴不留缝。","Starting at one second and finishing at three, slide the harbor clip in from the right edge while pushing the railway clip off to the left. Keep the two frame edges pressed flush together the whole time."],
  ['铁路|推移|推移|港口','Rail|Push|Push|Port'],t=>{
-  ctx.translate(-Math.min(2,Math.max(0,t-1))*720,0)
+  ctx.translate(-Math.round(Math.min(2,Math.max(0,t-1))*720),0)
   shot(t)
   ctx.translate(1440,0)
   harbor(t)
