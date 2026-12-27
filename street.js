@@ -27,37 +27,106 @@ const streetShot=(()=>{
   rect(g,-2500,y,6500,b-y)
  }
  function coast(t,sunset){
-  c.save()
-  // Overscan covers both the nodal pan and the dutch tilt.
-  Frames.sprite(c,'vista',0,720,212,1250,.5,.69,2240)
-  if(sunset){
-   c.globalAlpha=ease01(sunset)
-   Frames.sprite(c,'vista',2,720,212,1250,.5,.69,2240)
-   c.globalAlpha=1
+  band(-200,315,'#356aa1','#ffba87')
+  rect('rgba(44,24,89,'+sunset*.8+')',-2500,-200,6500,515)
+  const sun=126+225*sunset
+  oval('#ffeda646',1040,sun,103)
+  oval('#fff7c2',1040,sun,82)
+  for(let i=0;i<26;i++){
+   const x=((i*871+t*12)%3600)-1150,y=12+wave(i*44)*190
+   for(let j=0;j<6;j++)oval('#fff8da5c',x+25*j,y-11*wave(i+j),20+j*6,3+j)
   }
-  gulls(c,t,820+43*t,108,4,.58);c.restore()
- }
- function rail(){
-  for(let i=-9;i<=16;i++){
-   const x=i*174
-   rect('#254754',x,390,9,94);rect('#a4bfbd',x,390,3,87)
-   for(const y of [394,419,444]){rect('#33535a',x,y,175,5);rect('#c1d1c6',x,y,175,1.5)}
+  for(let i=-27;i<54;i++){
+   const x=i*64,h=35+146*wave(i*56)*wave(i*4)*wave(i*.3+1)
+   rect('#7e7186',x,315-h,66,h)
+   rect('#d59987',x+51,315-h,13,h)
+   if(i%4===0)rect('#7e7186',x+32,288-h,4,30)
+   for(let j=10;j<h;j+=16)rect(wave(j+i)+sunset>1.22?'#ffe689':'#5d6178',x+6,315-h+j,37,4)
+  }
+  for(let i=0;i<5;i++){
+   const x=535-i*55+t*37,y=79+i*13+7*Math.sin(i+t*2),dy=10*Math.sin(i+t*6)
+   line(blue,3,x-15,y-dy,x,y+3,x+15,y-dy)
+  }
+  band(315,600,'#7bb7bb','#245472')
+  for(let i=0;i<400;i++){
+   const x=i*739%3400-900,y=320+i*131%160
+   const near=Math.abs(x-1040)<105+65*wave(i)
+   rect(near?'#ffe798':'#b4d9cf88',x+18*Math.sin(t*2+i),y,10+40*wave(i+t),2)
   }
  }
- function lamps(){
-  for(let i=-3;i<=5;i++){
-   const x=i*740+144
-   rect('#224354',x,77,11,406);rect('#547381',x+8,77,3,404)
-   rect('#203947',x-5,401,21,81);rect('#203947',x-2,72,19,12)
-   c.beginPath();c.moveTo(x+6,142);c.quadraticCurveTo(x+29,62,x+90,87)
-   c.strokeStyle='#254754';c.lineWidth=7;c.stroke()
-   oval('#284753',x+89,89,25,9);oval('#fff5c3',x+89,95,20,3)
+ function rail(offset){
+  for(let i=-7;i<16;i++){
+   const x=i*270+offset
+   rect(blue,x,387,8,95)
+   line(blue,3,x,391,x+270,480)
+  }
+  rect(blue,-2000,383,6000,10)
+  rect('#ffd483',-2000,383,6000,2)
+  rect(blue,-2000,450,6000,4)
+ }
+ function lamps(offset){
+  for(let i=-5;i<8;i++){
+   const x=i*860+offset+175
+   if(x< -1200||x>2500)continue
+   rect(ink,x,120,12,360)
+   rect(ink,x-7,430,26,50)
+   line(ink,10,x+6,157,x+60,96,x+114,96)
+   line(ink,6,x+6,196,x+60,96)
+   oval('#ffed954a',x+108,114,45)
+   oval('#fff8c4',x+108,108,25,16)
+   oval(ink,x+108,99,32,8)
+   rect(coral,x+18,191,48,88)
+   rect('#ffa840',x+18,269,48,10)
+   oval(cream,x+42,219,13)
   }
  }
  function bike(t,x,velocity){
-  Frames.shadow(c,x,505,178,15,.78)
-  const i=((Math.floor(t*velocity/48)%4)+4)%4
-  Frames.sprite(c,'pedal',i,x,506,262)
+  c.save()
+  c.translate(x,450)
+  const phase=t*velocity/54
+  const bob=4*Math.sin(phase*2)
+  oval('#0c192a77',-38,56,206,9)
+  for(const wheel of [-92,92]){
+   oval(ink,wheel,0,58)
+   oval('#eaf5e1',wheel,0,50)
+   oval('#6b8a94',wheel,0,47)
+   for(let j=0;j<12;j++){
+    const a=j*Math.PI/6+phase
+    line('#becac9',2,wheel,0,wheel+47*Math.cos(a),47*Math.sin(a))
+   }
+   oval(ink,wheel,0,8)
+  }
+  function leg(angle,col){
+   const px=-7+28*Math.cos(angle),py=-14+28*Math.sin(angle)
+   const kx=36+18*Math.cos(angle),ky=-72+15*Math.sin(angle)
+   line(col,25,-31,-112+bob,kx,ky)
+   line(col,17,kx,ky,px,py-7)
+   line(cream,13,px-4,py-6,px+14,py-6)
+   line(ink,5,px-9,py,px+17,py)
+  }
+  leg(phase+Math.PI,'#334166')
+  line('#ffc349',9,-92,0,-7,-14,-38,-100,-92,0,-7,-14,54,-83,-32,-78)
+  line(ink,9,92,0,44,-114,72,-117)
+  line(ink,11,-59,-102,-20,-102)
+  oval(ink,-7,-14,18)
+  line(cream,5,-7,-14,-7+28*Math.cos(phase),-14+28*Math.sin(phase))
+  leg(phase,ink)
+  c.translate(0,bob)
+  line('#c9302b',17,9,-164,40,-136,67,-117)
+  line('#ffb083',18,19,-166,29,-193)
+  oval('#ffbf8c',37,-202,21,25)
+  oval(ink,55,-201,3)
+  oval(ink,20,-206,15,22)
+  line(ink,10,18,-207,1,-189,-38,-190+6*Math.sin(t*9))
+  oval('#ffbc33',30,-218,30,16)
+  line(ink,5,11,-212,66,-212)
+  line(coral,54,-30,-128,9,-161)
+  line('#ff672d',24,-50,-117,9,-163)
+  for(let i=0;i<9;i++)line('#ffcf3d',11,-i*11,-174+5*Math.sin(i+t*8),-i*11-11,-174+5*Math.sin(i+1+t*8))
+  line('#ec4129',21,2,-161,17,-123,57,-116)
+  line('#ffce97',12,56,-116,68,-117)
+  line('#fff3cc',5,-3,-160,2,-146)
+  c.restore()
  }
  function scene(t,{x=160+t*280,velocity=280,pan=0,travel=0,tilt=0,zoom=1,push=0,roll=0,sunset=0,empty=false}={}){
   c.save()
@@ -80,14 +149,11 @@ const streetShot=(()=>{
   layer(.7,()=>rail(0))
   layer(.86,()=>lamps(0))
   layer(1,()=>{
-   band(480,870,'#838688','#273344')
+   band(480,870,'#778395','#273855')
    rect('#f5c885',-2500,480,6500,6)
    for(let i=-9;i<19;i++)rect('#f0d897',i*240,551,126,6)
    if(!empty)bike(t,x,velocity)
   })
-  if(sunset){rect('rgba(21,25,62,'+sunset*.62+')',-2200,-850,6200,2300)
-   for(let i=-3;i<=5;i++)glowAt(c,i*740+233,95,120,'rgba(255,188,76,'+sunset+')')
-  }
   c.restore()
  }
  const fps=['拍摄帧率','Frame rates'],moves=['运镜','Camera movement'],composition=['构图','Composition']

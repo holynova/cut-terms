@@ -1,49 +1,155 @@
 {
  const sizes=['景别','Shot sizes'], conversation=['人物对话','Dialogue']
- const c=ctx
- function rooftop(t){
-  Frames.cover(c,'vista',3,1440,600,1,.5,1)
-  gulls(c,t,905+70*t,134,4,.58)
+ const c=ctx, ink='#24213d', light='#fff5b8'
+ const fill=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function oval(color,x,y,w,h){
+   c.beginPath()
+   c.ellipse(x,y,w,h,0,0,Math.PI*2)
+   c.fillStyle=color
+   c.fill()
  }
- function standing(t,x,size,blue=true){
-  Frames.shadow(c,x,548,size*.31,11)
-  Frames.sprite(c,'station',blue?1:2,x,548,size,blue?.68:.52)
-  dust(c,t)
+ function paint(color,d){
+   c.fillStyle=color
+   c.fill(new Path2D(d))
  }
- function single(t,size,blue=true){
-  if(size<1.5){rooftop(t);standing(t,580,505);return}
-  const zoom=1+.028*ease01(t/4)
-  if(!blue)Frames.cover(c,'actors',2,1440,600,1.4*zoom,1,.2)
-  else if(size>4){
-   const i=t<2.28?0:t<2.42?1:t<2.87?2:3
-   Frames.cover(c,'reply',i,1440,600,1.16*zoom,.43,.25)
-  }else if(size===3.4)Frames.cover(c,'reply',t<.93?0:t<1.08?1:2,1440,600,zoom,.48,.16)
-  else Frames.cover(c,'actors',1,1440,600,zoom,.55,.03)
-  dust(c,t)
+ function stroke(color,w,d){
+   c.strokeStyle=color
+   c.lineWidth=w
+   c.stroke(new Path2D(d))
  }
- function pair(t,reverse=false,size=2.2){
-  if(size<1.5){rooftop(t);standing(t,401,440);standing(t,1040,498,false);return}
-  c.save()
-  if(reverse){c.translate(1440,0);c.scale(-1,1)}
-  Frames.cover(c,'actors',0,1440,600,size>3?1.12:1,.5,.19)
-  c.restore()
-  // Draw the eye to the current speaker, without moving either actor across the axis.
-  if(active.id==='two-shot'){
-   const g=c.createLinearGradient(0,0,1440,0)
-   const u=ease01((t-1.78)/.44)
-   g.addColorStop(0,'rgba(19,19,37,'+.34*u+')')
-   g.addColorStop(.5,'rgba(19,19,37,0)')
-   g.addColorStop(1,'rgba(19,19,37,'+.34*(1-u)+')')
-   c.fillStyle=g;c.fillRect(0,0,1440,600)
-  }
-  dust(c,t)
+ function sky(t,deck=460){
+   const gradient=c.createLinearGradient(0,0,0,deck)
+   ;['#585498','#d681ac','#ffac82','#ffdc92'].forEach((color,i)=>gradient.addColorStop(i/3,color))
+   fill(gradient,0,0,1440,600)
+   const halo=c.createRadialGradient(1020,deck-211,0,1020,deck-211,305)
+   halo.addColorStop(0,'#fff999bb')
+   halo.addColorStop(1,'#ff704000')
+   fill(halo,0,0,1440,600)
+   oval(light,1020,deck-211,92,92)
+   for(let i=1;i<45;i++){
+     const x=(i*487+t*8)%1660-220,y=deck-424+(i*293)%272
+     fill('#ffdca762',x,y,48+i*3,3+i%4)
+     fill('#fff0b840',x+31,y+6,42+i,5)
+   }
+   for(let layer=0;layer<3;layer++){
+     const width=37+layer*28,color=['#bd6885','#714d7d','#433a68'][layer]
+     for(let i=0;i<1440/width;i++){
+       const x=i*width,y=deck-90+layer*33-(Math.sin(i*5.5+layer*28)+1)*50
+       fill(color,x,y,width-2,deck-y)
+       fill(color,x+12,y-11,18,11)
+       if(i%3===0)fill(color,x+18,y-51,2,51)
+       fill('#ffab86',x,y,width-2,2)
+       for(let j=6;j<width-6;j+=13)for(let k=y+11;k<deck;k+=15){
+         if(Math.cos(j*3+k*i)>0)fill('#ffca86aa',x+j,k,7,5)
+       }
+     }
+   }
+   fill('#362949',0,deck,1440,150)
+   fill('#f49686',0,deck,1440,4)
+   fill(ink,0,deck-74,1440,8)
+   for(let i=18;i<1440;i+=85)fill(ink,i,deck-70,5,70)
+   for(let i=0;i<14;i++)fill('#684469',0,deck+20+i*26,1440,2)
+ }
+ function bird(x,y,t,s){
+   c.save()
+   c.translate(x,y)
+   c.scale(s,s)
+   c.rotate(-.22)
+   const wing=20*Math.sin(t*8)
+   paint(ink,'M-17 7 Q0 -6 10 -2 L16 0 Q9 0 5 4Z')
+   paint(ink,'M-4 2 Q-3 '+wing+' -23 '+(wing-5)+' Q-9 '+(wing-3)+' 4 1Z')
+   c.restore()
+ }
+ function person(t,x,y,s,blue=true,{talk=false,look=0,smile=0,reverse=false}={}){
+   const skin=blue?'#ffb783':'#df8762',shade=blue?'#d67862':'#ae5352'
+   const coat=blue?'#237c98':'#e45034',dark=blue?'#264b77':'#aa3846'
+   const hair=blue?ink:'#482339',breath=Math.sin(t*4)*1.2
+   c.save()
+   c.translate(x,y)
+   c.scale((blue!==reverse?1:-1)*s,s)
+   c.lineJoin=c.lineCap='round'
+   paint('#353257','M-37 165 L36 165 47 365 14 365 -8 237 -25 366 -59 366Z')
+   paint(ink,'M-39 168 L17 176 -4 236 -26 365 -61 365Z')
+   for(const foot of [-60,13]){
+     c.save();c.translate(foot,360)
+     paint(ink,'M0 0 H33 L53 12 Q59 20 53 21 H-2Z')
+     fill('#efbe8d',-2,17,58,4)
+     c.restore()
+   }
+   c.translate(0,breath)
+   paint(coat,'M-39 42 Q-58 55 -53 93 L-47 201 48 197 38 126 Q51 70 10 48Z')
+   paint(dark,'M-41 76 L11 77 25 199 -47 201Z')
+   paint(shade,'M-25 13 L12 20 14 61 -33 63Z')
+   paint('#ffbd69','M-31 44 L15 56 20 73 -32 63Z')
+   fill('#ffb764',31,90,3,98)
+   paint(coat,'M-53 86 Q-87 51 -47 35 L18 55 33 77Z')
+   stroke('#ffb664',3,'M-50 36 L17 56 32 77')
+   const wave=talk?.5-.5*Math.cos(Math.PI*t):0
+   c.save()
+   c.translate(-26,75)
+   c.rotate(-wave*.68)
+   stroke(dark,40,'M0 0 L-2 64 27 102')
+   stroke(coat,30,'M-2 1 L-4 65 28 100')
+   stroke(skin,16,'M32 106 L41 117')
+   for(let i=0;i<4;i++)stroke(skin,4,'M39 115 L'+(47+i*2)+' '+(126-i*3))
+   c.restore()
+   c.save()
+   c.rotate(-look*.21+Math.sin(t*4)*.018+smile*.055)
+   if(blue){
+     oval(hair,-48,-37,31,33)
+     paint(hair,'M-42 -29 Q-84 11 -66 82 Q-42 68 -27 1Z')
+     stroke('#d85c4c',5,'M-54 -45 L-40 -21')
+   }
+   paint(skin,'M-39 -18 Q-37 -68 22 -49 Q43 -42 40 -9 L38 -4 50 9 41 12 Q41 19 39 21 L39 31 Q36 46 13 40 L-22 23Z')
+   paint(shade,'M-26 -27 L4 -39 Q-7 5 -5 18 L14 40 -25 26Z')
+   paint(hair,blue?'M-40 22 C-83 -32 -32 -83 14 -62 Q57 -53 43 -22 L27 -34 32 -19 12 -34 Q9 -8 -12 7 L-13 34 -26 9Z':'M-46 20 L-54 -7 -65 -9 -54 -25 -65 -30 Q-36 -64 -8 -59 L-16 -70 17 -60 10 -69 Q57 -64 55 -35 L36 -26 40 -18 13 -24 -12 -7 -13 14 -32 9 -36 30Z')
+   stroke('#a35269',3,'M-39 -37 Q-19 -60 11 -51')
+   stroke('#ffcf84',2,'M0 -62 Q35 -61 45 -45')
+   oval(skin,-18,8,10,12)
+   stroke(shade,2,'M-23 8 Q-20 -1 -14 7 L-19 11')
+   if(blue)oval('#ffdf7d',-19,21,4,5)
+   const blink=Math.max(.03,Math.min(1,Math.abs((t+(blue?0:.72))%2-1.1)*12))
+   c.save()
+   c.translate(23,-2)
+   c.scale(1,blink)
+   const eye=new Path2D('M-12 1 Q0 -10 11 -3 Q7 8 -12 1')
+   c.fillStyle='#fff5d4';c.fill(eye)
+   c.save();c.clip(eye)
+   const gaze=4+look*2+Math.sin(t*3)*1.1
+   oval(ink,gaze,0,5,7)
+   oval('#95524c',gaze,3,3,2)
+   oval('#fff',gaze+2,-2,1.5,1.5)
+   c.restore()
+   stroke(ink,2,'M-14 0 Q0 -10 11 -3')
+   c.restore()
+   c.save();c.translate(0,-smile*4)
+   stroke(hair,3,'M9 -13 Q21 -19 33 -14')
+   c.restore()
+   stroke(shade,1.5,'M40 12 L36 11')
+   if(talk)oval('#882f45',34,22,6,1+Math.abs(Math.sin(t*12))*3)
+   stroke('#94364c',1.6,'M26 '+(22-smile*6)+' Q33 23 40 21')
+   stroke(light,1,'M39 -4 L50 9 41 12')
+   c.restore()
+   c.restore()
+ }
+ function single(t,scale,blue=true,options={}){
+   sky(t)
+   person(t,blue?536:904,40+scale*70,scale,blue,options)
+ }
+ function pair(t,reverse=false,scale=2.2){
+   sky(t)
+   for(const blue of [true,false]){
+     person(t,blue!==reverse?385:1055,54+scale*70,scale,blue,{talk:blue===(t<2),reverse})
+   }
  }
  lesson('extreme-wide',['远景','Extreme Wide Shot'],sizes,
  ["把大片环境装进画框，人物小到只剩一道轮廓。看画面时先注意城市占了多少空间，再去找那个小小的身影。","The environment takes over almost the entire frame, shrinking the person into a tiny silhouette. Notice how much room the city claims before your eyes even find that small figure."],
  ["拍旅行开场或游戏过场时，先亮出黄昏下的整座城市，观众扫视天际线后，才会慢慢发现天台边等人的女孩。","In a travel vlog opener or a game cutscene, showing the whole dusk skyline first lets viewers take in the setting before spotting the girl waiting on the roof."],
  ["架好固定机位拍摄黄昏城市与落日，让女孩站在画面左侧三分线上，全身高度控制在画面五分之一左右，天空里安排飞鸟横穿而过。","Keep the camera locked off on the sunset city skyline. Position the girl along the left third so her full height takes up roughly one fifth of the frame, with birds gliding across the sky."],
  ['城市天台','Rooftop'],t=>{
-   rooftop(t);standing(t,480,107)
+   sky(t)
+   person(t,480,381,.27,true,{look:1})
+   for(let i=0;i<6;i++)bird(120+i*83+t*180,160+Math.sin(i*4)*50-t*18,t+i,.65)
  })
  lesson('full-shot',['全景','Full Shot'],sizes,
  ["把人从头顶到鞋底完整装进画框，站姿、动作和周围空间都能同时看清。留意上下边缘，头顶和脚底都没有被切掉。","The whole body fits inside the frame from head to toe, showing posture, movement, and nearby space together. Check the top and bottom edges to see how both the head and shoes stay uncut."],
@@ -70,9 +176,8 @@
  ["在短片或叙事游戏里，角色等消息时一言不发，只给眼睛一个大特写，眼珠一偏加上轻轻眨眼，心里的不安就露出来了。","In a short film or narrative game where a character waits silently for news, isolating just one eye lets a sideways glance and a subtle blink give away her unease."],
  ["将镜头推近到只容纳一只眼睛和眉毛，保持机位与构图固定，让眼珠自然转向右侧并保留正常眨眼。","Tighten the shot down to a single eye and eyebrow with a locked composition, letting the pupil glance toward the right while keeping natural blinks."],
  ['眼部细节','Eye detail'],t=>{
-   const u=t%2
-   Frames.cover(c,'reply',u>1.02&&u<1.17?1:u>1.17?2:0,1440,600,3.04,.53,.27)
-   dust(c,t)
+   sky(t)
+   person(t,60,370,24,true,{look:.18*Math.sin(t*2)})
  })
  lesson('two-shot',['双人镜头','Two-Shot'],conversation,
  ["把两个人同时留在同一画框里，不用来回切镜就能呈现互动。看画面时可以自由扫视两边，同时留意说话者和听众的状态。","Framing both characters together shows their interaction without cutting back and forth. Your eyes are free to move across the screen and read both the speaker and the listener at the same time."],
@@ -99,8 +204,14 @@
  ["拍双人交谈或设计第三人称游戏对话视角时，镜头贴在蓝衣女孩身后，观众就像站在她肩旁看着红衣朋友回答，代入感很强。","In a film exchange or a third-person game dialogue, placing the camera just behind the girl in blue lets viewers look past her shoulder as her friend in red responds, pulling them right into the scene."],
  ["将机位设在蓝衣女孩身后拍摄红衣朋友，左侧保留蓝衣的后脑与肩膀作为前景，右侧完整清晰地露出说话人的正脸。","Position the camera behind the girl in blue to film her friend in red, framing the back of the blue-clad girl's head and shoulder in the left foreground while keeping the speaker's full face clear on the right."],
  ['过肩对话','Reply'],t=>{
-   Frames.cover(c,'actors',2,1440,600,1+.052*ease01(t/4),.66,.07)
-   dust(c,t)
+   single(t,3,false,{talk:true})
+   c.save()
+   c.translate(Math.sin(t*3)*7,0)
+   paint('#182442','M-20 -10 H315 Q414 102 296 290 L271 346 Q523 373 635 620 H-20Z')
+   paint('#24516a','M-20 353 Q164 312 301 338 Q535 366 605 620 H-20Z')
+   paint(ink,'M0 0 H295 Q384 132 280 276 Q227 299 291 488 L0 419Z')
+   stroke('#774661',8,'M300 345 Q548 398 607 602')
+   c.restore()
  })
  lesson('eyeline',['视线匹配','Eyeline Match'],conversation,
  ["先拍人物望向画外，再切出她注视的对象，观众自然会把两镜连在一起。看她抬头偏往哪一侧，下一镜给出的正是那个方向。","Show a character looking offscreen and then cut to whatever sits in that direction, and viewers automatically link the two shots. Track the upward tilt of her gaze to see how the next angle answers it."],
@@ -108,8 +219,8 @@
  ["开场用近景拍女孩抬头望向右上方，在两秒处切至仰拍天空的镜头，让一群飞鸟从夕阳前掠过。","Open on a chest-up shot of the girl lifting her gaze up and right, then cut at two seconds to an upward view of the sky as a flock of birds passes across the setting sun."],
  ['抬头|所见','Look|View'],t=>{
    if(t<2)return single(t,3.4,true,{look:Math.min(1,t)})
-   Frames.cover(c,'vista',1,1440,600,1.4,.45,0)
-   gulls(c,t,834+(t-2)*224,405-(t-2)*112,5,1.65)
+   sky(t,645)
+   for(let i=0;i<5;i++)bird(230+i*172+(t-2)*290,400-i*28-(t-2)*112,t+i,2.3)
  })
  lesson('reaction',['反应镜头','Reaction Shot'],conversation,
  ["把画面从说话者切给听的那个人，靠对方的神态来呈现刚才那句话的分量。留意切镜后那拍安静的停顿，情绪变化全在脸上。","Cutting from the speaker to the listener reveals how the message actually lands. Watch the brief quiet beat right after the cut, where her face says far more than an immediate reply would."],

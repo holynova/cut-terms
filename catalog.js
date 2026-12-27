@@ -174,59 +174,14 @@ function makePrompt(list, values, mix) {
       .join('\n\n')
   )
 }
-// Poster times use the four-second source clock even after the viewer retimes a clip.
-const posters = {
-  match: 1.84,
-  hard: 2.6,
-  jump: 3.3,
-  parallel: 2.5,
-  fade: 2.45,
-  freeze: 2.2,
-  wipe: 2,
-  push: 2.16,
-  dissolve: 2.16,
-  'cold-open': 0.53,
-  montage: 3.65,
-  sequence: 3.42,
-  'b-roll': 2.46,
-  'a-roll': 1.12,
-  continuity: 2.68,
-  'cross-axis': 2.6,
-  'reverse-shot': 2.74,
-  reaction: 3.56,
-  eyeline: 2.73,
-  undercrank: 2.89,
-  overcrank: 3.1,
-  timelapse: 3.25,
-  tilt: 2.53,
-  truck: 0.83,
-  'zoom-in': 2.84,
-  'dolly-out': 0.47,
-  dutch: 2.95,
-  'lead-room': 2.75,
-  thirds: 2.72,
-  'rack-focus': 2.92,
-  'focal-length': 2.45,
-  bokeh: 3,
-  'fill-light': 3,
-  'rim-light': 3,
-  silhouette: 3,
-  'split-toning': 3.25,
-  iso: 2.4,
-  'chroma-key': 2.85,
-  mask: 3.58,
-  feather: 3.34,
-  'blend-mode': 3.5,
-  'j-cut': 1.78,
-  'l-cut': 2.5,
-  'sync-sound': 2.04,
-  'audio-fade': 3,
-  foley: 2.2,
-}
 function thumbTime(term, values) {
-  if (term.featured) return values[term.id] * [0.36, 0.41, 0.39, 0.68, 0.35, 0.74, 0.37, 0.36, 0.6][term.slot]
-  const second = posters[term.id] ?? (term.category[1] === 'Timeline editing' ? 3.25 : 1.45)
-  return (values[term.id] * second) / 4
+  return (
+    values[term.id] *
+    (term.featured
+      ? 0.36
+      : ({ match: 1.84, hard: 2.6, fade: 1, freeze: 2.2, 'j-cut': 1.78, 'l-cut': 2.5, foley: 2.2 }[term.id] ??
+          1.45) / 4)
+  )
 }
 function stageTime(term, values) {
   return values[term.id]
